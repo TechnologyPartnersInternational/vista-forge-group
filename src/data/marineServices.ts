@@ -1,7 +1,7 @@
 import { Anchor } from "lucide-react";
 import type { Service } from "./services";
 
-// ─── Marine & Underwater Services ────────────────────────────────────────────
+// ─── Underwater Inspection & Survey ──────────────────────────────────────────
 // Content adapted from TPI's six ROV & underwater service brochures (2026).
 // Gallery frames under /assets/marine/ and photo-jacket-underwater are TPI's own
 // brochure imagery. Photographs listed in MARINE_PHOTO_CREDITS are licensed
@@ -467,7 +467,7 @@ export const creditsFor = (paths: (string | undefined)[]) =>
     .filter((key) => key in MARINE_PHOTO_CREDITS)
     .map((key) => ({ key, ...MARINE_PHOTO_CREDITS[key] }));
 
-/** Overview content for the Marine & Underwater service line page. */
+/** Overview content for the Underwater Inspection & Survey service line page. */
 export const marineOverview = {
   ogImage: `${M}/og/og-underwater-inspection-survey.jpg`,
   brochure: "/brochures/TPI-Underwater-Inspection-and-Survey-Services.pdf",

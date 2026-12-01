@@ -180,7 +180,7 @@ export const complianceFAQs: FAQItem[] = [
   },
 ];
 
-// ─── Marine & Underwater Services FAQs ───────────────────────────────────────
+// ─── Underwater Inspection & Survey FAQs ─────────────────────────────────────
 
 export const marineFAQs: FAQItem[] = [
   {

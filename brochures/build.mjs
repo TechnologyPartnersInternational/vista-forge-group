@@ -124,7 +124,7 @@ ${body}
 function buildGeneral() {
   const used = [];
   const use = (p) => (used.push(p), p);
-  const series = "Marine & Underwater Services";
+  const series = "Underwater Inspection & Survey";
   const label = "TPI Group  ·  Underwater Inspection & Survey";
 
   const thumbs = {
@@ -240,7 +240,7 @@ function buildService(s) {
   const use = (p) => (used.push(p), p);
   const [lede, second] = s.fullDesc.split("\n\n");
 
-  const p1 = cover({ image: use(meta.cover), series: "Marine & Underwater Services", title: s.title, line: meta.line });
+  const p1 = cover({ image: use(meta.cover), series: "Underwater Inspection & Survey", title: s.title, line: meta.line });
 
   const p2 = `
 <section class="page ov flow">
@@ -295,7 +295,7 @@ function buildService(s) {
   <div class="panel">
     <div class="row">
       <div>
-        <h2>Talk to our marine team</h2>
+        <h2>Talk to our underwater team</h2>
         ${contactGrid(4, false)}
       </div>
       <div class="also">
