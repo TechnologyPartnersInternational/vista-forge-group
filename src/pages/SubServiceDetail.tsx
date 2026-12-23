@@ -13,12 +13,13 @@ import { SITE_URL } from "@/seo/seo.config";
 import { subServiceMeta, absoluteUrl } from "@/seo/routeMeta";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
+import { LANG, tr } from "@/i18n";
 
 /** Capabilities, inspection frames, deliverables and scope for brochure-based services. */
 const DetailedSubServiceContent = ({ subService }: { subService: SubService }) => (
   <div className="space-y-20">
     <section>
-      <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8">What we cover</h3>
+      <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8">{tr("What we cover")}</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
         {subService.capabilities!.map((item) => (
           <div key={item.title} className="py-6 border-t border-border">
@@ -31,7 +32,7 @@ const DetailedSubServiceContent = ({ subService }: { subService: SubService }) =
 
     {subService.gallery && subService.gallery.length > 0 && (
       <section>
-        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8">Inspection and survey outputs</h3>
+        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8">{tr("Inspection and survey outputs")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {subService.gallery.map((img) => (
             <div key={img.src} className="aspect-[4/3] rounded-xl overflow-hidden bg-navy-deep">
@@ -52,13 +53,13 @@ const DetailedSubServiceContent = ({ subService }: { subService: SubService }) =
       <section className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {subService.applications && (
           <div>
-            <h3 className="text-xl font-bold text-foreground mb-4">Where we use it</h3>
+            <h3 className="text-xl font-bold text-foreground mb-4">{tr("Where we use it")}</h3>
             <p className="text-base text-muted-foreground leading-relaxed">{subService.applications}</p>
           </div>
         )}
         {subService.addOns && (
           <div>
-            <h3 className="text-xl font-bold text-foreground mb-4">Measurement and follow-up</h3>
+            <h3 className="text-xl font-bold text-foreground mb-4">{tr("Measurement and follow-up")}</h3>
             <p className="text-base text-muted-foreground leading-relaxed">{subService.addOns}</p>
           </div>
         )}
@@ -67,7 +68,7 @@ const DetailedSubServiceContent = ({ subService }: { subService: SubService }) =
 
     {subService.deliverables && subService.deliverables.length > 0 && (
       <section>
-        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8">What you receive</h3>
+        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8">{tr("What you receive")}</h3>
         <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
           {subService.deliverables.map((item) => (
             <li key={item.title} className="flex gap-4 py-6 border-t border-border">
@@ -84,7 +85,7 @@ const DetailedSubServiceContent = ({ subService }: { subService: SubService }) =
 
     {subService.limits && (
       <section className="bg-mist p-8 md:p-10 rounded-3xl border border-border/50">
-        <h3 className="text-xl font-bold text-foreground mb-4">Scope and limits</h3>
+        <h3 className="text-xl font-bold text-foreground mb-4">{tr("Scope and limits")}</h3>
         <p className="text-base text-muted-foreground leading-relaxed max-w-[68ch]">{subService.limits}</p>
       </section>
     )}
@@ -105,8 +106,8 @@ const SubServiceDetail = () => {
 
   // Filter related projects based on subservice category or service
   const relatedProjects = projects.filter(p => 
-    p.category.toLowerCase().includes(subService.title.toLowerCase()) || 
-    p.service.toLowerCase() === service.title.toLowerCase()
+    tr(p.category).toLowerCase().includes(subService.title.toLowerCase()) || 
+    tr(p.service).toLowerCase() === service.title.toLowerCase()
   ).slice(0, 4);
 
   return (
@@ -120,7 +121,7 @@ const SubServiceDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
+          { label: tr("What We Do"), path: '/what-we-do' },
           { label: service.title, path: `/what-we-do/${service.slug}` },
           { label: subService.title, path: `/what-we-do/${serviceSlug}/${subServiceSlug}` },
         ]}
@@ -145,7 +146,7 @@ const SubServiceDetail = () => {
                 animate={{ opacity: 1, x: 0 }}
                 className="flex md:items-center flex-col md:flex-row gap-2 text-white/60 mb-8 overflow-x-auto no-scrollbar whitespace-nowrap"
               >
-                <Link to="/what-we-do" className="hover:text-primary transition-colors">What We Do</Link>
+                <Link to="/what-we-do" className="hover:text-primary transition-colors">{tr("What We Do")}</Link>
                 <ChevronRight className="w-4 h-4 shrink-0 md:block hidden" />
                 <Link to={`/what-we-do/${service.slug}`} className="hover:text-primary transition-colors">{service.title}</Link>
                 <ChevronRight className="w-4 h-4 shrink-0 md:block hidden" />
@@ -186,7 +187,7 @@ const SubServiceDetail = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 leading-tight">
-                  How we can help you
+                  {tr("How we can help you")}
                 </h2>
                 
                 <div className="mb-12 space-y-6 max-w-[68ch]">
@@ -208,7 +209,7 @@ const SubServiceDetail = () => {
                   </div>
                   {!isDetailed && (
                     <p className="text-sm text-muted-foreground italic border-l-2 border-primary/30 pl-4 py-1">
-                      {subService.title} , TPI provides comprehensive technical solutions with a focus on sustainable outcomes and regulatory compliance.
+                      {subService.title} {tr(", TPI provides comprehensive technical solutions with a focus on sustainable outcomes and regulatory compliance.")}
                     </p>
                   )}
                 </div>
@@ -218,7 +219,7 @@ const SubServiceDetail = () => {
                 ) : (
                 <div className="space-y-16">
                   <section>
-                    <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">Expertise and capabilities</h3>
+                    <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">{tr("Expertise and capabilities")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
                       {subService.highlights.map((item, i) => (
                         <div key={i} className="flex items-start gap-3 py-4 border-b border-border/50">
@@ -231,9 +232,9 @@ const SubServiceDetail = () => {
 
                   {/* Why TPI Section - Integrated */}
                   <section className="bg-mist p-10 rounded-3xl border border-border/50">
-                    <h3 className="text-2xl font-bold text-foreground mb-4">Why TPI?</h3>
+                    <h3 className="text-2xl font-bold text-foreground mb-4">{tr("Why TPI?")}</h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      With over 30 years of operational experience across Africa, we combine global best practices with deep local knowledge. Our team of experts delivers results that are both world-class and context-aware, ensuring your projects meet the highest international standards while navigating local complexities with ease.
+                      {tr("With over 30 years of operational experience across Africa, we combine global best practices with deep local knowledge. Our team of experts delivers results that are both world-class and context-aware, ensuring your projects meet the highest international standards while navigating local complexities with ease.")}
                     </p>
                   </section>
                 </div>
@@ -246,11 +247,13 @@ const SubServiceDetail = () => {
               <div className="sticky top-24 space-y-12">
                 {/* Download Block */}
                 <div className="bg-mist rounded-3xl p-8 border border-border/50">
-                  <h3 className="text-2xl font-bold text-foreground mb-4">Download</h3>
+                  <h3 className="text-2xl font-bold text-foreground mb-4">{tr("Download")}</h3>
                   <p className="text-sm text-muted-foreground mb-8">
                     {subService.brochure
-                      ? "Scope, deliverables and limits for this service in a four-page PDF you can share with your team."
-                      : `Read more about our ${subService.title.toLowerCase()} capabilities in our comprehensive service brochure.`}
+                      ? tr("Scope, deliverables and limits for this service in a four-page PDF you can share with your team.")
+                      : tr("Read more about our {service} capabilities in our comprehensive service brochure.", {
+                          service: LANG === "en" ? subService.title.toLowerCase() : subService.title,
+                        })}
                   </p>
                   {subService.brochure && (
                     <a
@@ -259,8 +262,8 @@ const SubServiceDetail = () => {
                       className="flex items-center justify-between gap-4 w-full p-4 mb-3 bg-navy text-white rounded-xl hover:bg-primary active:scale-[0.98] transition-all group"
                     >
                       <span className="flex flex-col text-left">
-                        <span className="font-bold leading-snug">Service brochure</span>
-                        <span className="text-xs font-medium text-white/80">PDF, 4 pages</span>
+                        <span className="font-bold leading-snug">{tr("Service brochure")}</span>
+                        <span className="text-xs font-medium text-white/80">{LANG === "en" ? "PDF, 4 pages" : tr("PDF in English, 4 pages")}</span>
                       </span>
                       <Download className="w-5 h-5 shrink-0 transition-transform group-hover:translate-y-1" />
                     </a>
@@ -274,7 +277,7 @@ const SubServiceDetail = () => {
                         : "bg-navy text-white hover:bg-primary"
                     }`}
                   >
-                    <span className="font-bold">Capability Statement</span>
+                    <span className="font-bold">{LANG === "en" ? "Capability Statement" : tr("Capability Statement (in English)")}</span>
                     <Download className="w-5 h-5 transition-transform group-hover:translate-y-1" />
                   </a>
                   
@@ -282,7 +285,7 @@ const SubServiceDetail = () => {
 
                 {/* Related Services */}
                 <div>
-                  <h3 className="text-xl font-bold text-foreground mb-6">Related Services</h3>
+                  <h3 className="text-xl font-bold text-foreground mb-6">{tr("Related Services")}</h3>
                   <div className="flex flex-col gap-4">
                     {service.subServices
                       .filter((ss) => ss.slug !== subServiceSlug)
@@ -303,15 +306,15 @@ const SubServiceDetail = () => {
                 {/* Quick Contact CTA */}
                 <div className="bg-navy text-white rounded-3xl p-8 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
-                  <h3 className="text-2xl font-bold mb-4">{subService.enquiryPrompt ? "Scoping the work" : "Ready to start?"}</h3>
+                  <h3 className="text-2xl font-bold mb-4">{subService.enquiryPrompt ? tr("Scoping the work") : tr("Ready to start?")}</h3>
                   <p className="text-white/80 mb-8 text-sm leading-relaxed">
-                    {subService.enquiryPrompt || "Discuss your project requirements with our specialist consultants."}
+                    {subService.enquiryPrompt || tr("Discuss your project requirements with our specialist consultants.")}
                   </p>
                   <Link 
                     to="/contact" 
                     className="inline-flex items-center gap-2 text-white font-bold border-b-2 border-primary transition-all pb-1"
                   >
-                    Contact an expert <ArrowRight className="w-4 h-4" />
+                    {tr("Contact an expert")} <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -326,11 +329,11 @@ const SubServiceDetail = () => {
           <div className="w-full mx-auto px-4 md:px-12">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
               <div className="max-w-2xl">
-                <span className="text-sm font-bold text-primary uppercase tracking-widest mb-4 block">Projects</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-foreground">Discover our latest work</h2>
+                <span className="text-sm font-bold text-primary uppercase tracking-widest mb-4 block">{tr("Projects")}</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-foreground">{tr("Discover our latest work")}</h2>
               </div>
               <Link to="/projects" className="group flex items-center gap-2 py-3 px-6 bg-white rounded-full border border-border/50 hover:border-primary transition-all">
-                <span className="font-bold text-sm">View all projects</span>
+                <span className="font-bold text-sm">{tr("View all projects")}</span>
                 <div className="w-8 h-8 rounded-full bg-navy text-white flex items-center justify-center group-hover:bg-primary transition-colors">
                   <ArrowRight className="w-4 h-4" />
                 </div>
@@ -357,7 +360,7 @@ const SubServiceDetail = () => {
       {/* Expertise Links - Discovery */}
       <section className="bg-white py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-12 text-center">
-          <span className="text-sm font-light text-muted-foreground mb-4 block italic">Explore more of our expertise:</span>
+          <span className="text-sm font-light text-muted-foreground mb-4 block italic">{tr("Explore more of our expertise:")}</span>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
             {services.filter(s => s.slug !== serviceSlug).map(s => (
               <Link 

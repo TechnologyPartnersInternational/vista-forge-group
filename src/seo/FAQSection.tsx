@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { JsonLd, faqSchema } from './JsonLd';
+import { tr } from "@/i18n";
 
 export interface FAQItem {
   question: string;
@@ -18,7 +19,7 @@ interface FAQSectionProps {
  * Styled to match TPI's existing design system.
  */
 const FAQSection = ({
-  title = 'Frequently Asked Questions',
+  title = tr("Frequently Asked Questions"),
   subtitle,
   faqs,
 }: FAQSectionProps) => {
@@ -34,7 +35,7 @@ const FAQSection = ({
       <div className="max-w-4xl mx-auto">
         <div className="mb-12 text-center">
           <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3 block">
-            FAQ
+            {tr("FAQ")}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             {title}

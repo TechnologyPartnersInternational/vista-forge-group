@@ -7,6 +7,7 @@ import {
   SOCIAL_PROFILES,
   FOUNDING_YEAR,
 } from './seo.config';
+import { LANG, pathInLang } from '@/i18n';
 
 // ─── Generic JSON-LD renderer ────────────────────────────────────────────────
 
@@ -31,6 +32,10 @@ export const JsonLd = ({ data }: JsonLdProps) => (
     dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
   />
 );
+
+/** A site page's absolute URL in the current language ("/fr/..." on French pages). */
+export const localUrl = (url: string) =>
+  url.startsWith(SITE_URL) ? `${SITE_URL}${pathInLang(LANG, url.slice(SITE_URL.length) || '/')}` : url;
 
 // ─── Schema Generators ───────────────────────────────────────────────────────
 
@@ -232,7 +237,8 @@ export function webPageSchema(name: string, description: string, url: string) {
     '@type': 'WebPage',
     name,
     description,
-    url,
+    url: localUrl(url),
+    inLanguage: LANG,
     isPartOf: { '@type': 'WebSite', url: SITE_URL },
     publisher: { '@type': 'Organization', name: SITE_NAME },
   };
@@ -244,7 +250,7 @@ export function serviceSchema(name: string, description: string, url: string) {
     '@type': 'Service',
     name,
     description,
-    url,
+    url: localUrl(url),
     provider: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
@@ -271,7 +277,7 @@ export function breadcrumbSchema(
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url,
+      item: localUrl(item.url),
     })),
   };
 }

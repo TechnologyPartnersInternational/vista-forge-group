@@ -3,6 +3,8 @@ import { services } from "@/data/services";
 import { MapPin, Phone, Mail, Linkedin, Instagram, Twitter, ArrowUp } from "lucide-react";
 import { SOCIAL_PROFILES } from "@/seo/seo.config";
 import TPILogo from "@/components/TPILogo";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { tr } from "@/i18n";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -21,14 +23,13 @@ const Footer = () => {
                 <TPILogo className="h-10 w-auto" variant="light" />
               </Link>
               <p className="text-sm text-silver leading-relaxed max-w-xs">
-                Since 1992, Technology Partners International has delivered world-class 
-                environmental, laboratory, and engineering solutions across Nigeria and West Africa.
+                {tr("Since 1992, Technology Partners International has delivered world-class environmental, laboratory, and engineering solutions across Nigeria and West Africa.")}
               </p>
               <div className="flex gap-4">
                 {[
-                  { href: SOCIAL_PROFILES.linkedin, label: "TPI on LinkedIn", Icon: Linkedin },
-                  { href: SOCIAL_PROFILES.instagram, label: "TPI on Instagram", Icon: Instagram },
-                  { href: SOCIAL_PROFILES.twitter, label: "TPI on X (Twitter)", Icon: Twitter },
+                  { href: SOCIAL_PROFILES.linkedin, label: tr("TPI on LinkedIn"), Icon: Linkedin },
+                  { href: SOCIAL_PROFILES.instagram, label: tr("TPI on Instagram"), Icon: Instagram },
+                  { href: SOCIAL_PROFILES.twitter, label: tr("TPI on X (Twitter)"), Icon: Twitter },
                 ].map(({ href, label, Icon }) => (
                   <a
                     key={href}
@@ -47,7 +48,7 @@ const Footer = () => {
             {/* Services Column */}
             <div className="lg:col-span-3">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-6">
-                Our Services
+                {tr("Our Services")}
               </h4>
               <ul className="space-y-3">
                 {services.map((s) => (
@@ -66,17 +67,17 @@ const Footer = () => {
             {/* Company Column */}
             <div className="lg:col-span-2">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-6">
-                Company
+                {tr("Company")}
               </h4>
               <ul className="space-y-3">
                 {[
-                  { label: "About Us", path: "/company" },
-                  { label: "Leadership", path: "/company#leadership" },
+                  { label: tr("About Us"), path: "/company" },
+                  { label: tr("Leadership"), path: "/company#leadership" },
                   { label: "QHSE", path: "/company#qhse" },
-                  { label: "Our Projects", path: "/projects" },
-                  { label: "Gallery", path: "/gallery" },
-                  { label: "Insights", path: "/insights" },
-                  { label: "Contact", path: "/contact" },
+                  { label: tr("Our Projects"), path: "/projects" },
+                  { label: tr("Gallery"), path: "/gallery" },
+                  { label: tr("Insights"), path: "/insights" },
+                  { label: tr("Contact"), path: "/contact" },
                 ].map((item) => (
                   <li key={item.path}>
                     <Link 
@@ -93,12 +94,12 @@ const Footer = () => {
             {/* Contact Column */}
             <div className="lg:col-span-3 space-y-6">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-6">
-                Contact
+                {tr("Contact")}
               </h4>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-sm text-silver">
                   <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                  <span>52/54 Oluwaleyimu Street, Off Toyin Street, Ikeja, Lagos State, Nigeria</span>
+                  <span>{tr("52/54 Oluwaleyimu Street, Off Toyin Street, Ikeja, Lagos State, Nigeria")}</span>
                 </li>
                 <li className="flex items-center gap-3 text-sm text-silver">
                   <Phone className="w-4 h-4 text-primary shrink-0" />
@@ -115,10 +116,11 @@ const Footer = () => {
           {/* Bottom Bar */}
           <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-[11px] text-silver font-medium">
-              <p>© {new Date().getFullYear()} TPI Group. All rights reserved.</p>
+              <p>© {new Date().getFullYear()} {tr("TPI Group. All rights reserved.")}</p>
               <div className="flex gap-6">
-                <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                <Link to="#" className="hover:text-white transition-colors">Terms of Service</Link>
+                <Link to="/privacy-policy" className="hover:text-white transition-colors">{tr("Privacy Policy")}</Link>
+                <Link to="#" className="hover:text-white transition-colors">{tr("Terms of Service")}</Link>
+                <LanguageSwitcher fullName className="hover:text-white [&_svg]:w-3.5 [&_svg]:h-3.5" />
               </div>
             </div>
             
@@ -126,7 +128,7 @@ const Footer = () => {
               onClick={scrollToTop}
               className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary hover:text-white transition-colors group"
             >
-              Back to top 
+              {tr("Back to top")} 
               <span className="p-2 rounded-full bg-white/5 group-hover:bg-primary/20 transition-colors">
                 <ArrowUp className="w-3 h-3" />
               </span>

@@ -12,6 +12,7 @@ import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO, SITE_URL } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
+import { tr } from "@/i18n";
 
 // Hero background
 const heroImage =
@@ -54,7 +55,7 @@ const WhatWeDo = () => {
         keywords={PAGE_SEO.whatWeDo.keywords}
         canonicalPath={PAGE_SEO.whatWeDo.canonicalPath}
       />
-      <Breadcrumbs items={[{ label: 'What We Do', path: '/what-we-do' }]} />
+      <Breadcrumbs items={[{ label: tr("What We Do"), path: '/what-we-do' }]} />
       {services.map((s) => (
         <JsonLd
           key={s.id}
@@ -73,7 +74,7 @@ const WhatWeDo = () => {
         >
           <img
             src={heroImage}
-            alt="TPI engineers at work"
+            alt={tr("TPI engineers at work")}
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
@@ -86,7 +87,7 @@ const WhatWeDo = () => {
               className="inline-flex items-center gap-1.5 self-start mb-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Our Capabilities
+              {tr("Our Capabilities")}
             </motion.span>
 
             <motion.h1
@@ -95,9 +96,9 @@ const WhatWeDo = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              Seven Integrated{" "}
+              {tr("Seven Integrated")}{" "}
               <br className="hidden md:block" />
-              Service Lines
+              {tr("Service Lines")}
             </motion.h1>
 
             <motion.p
@@ -106,8 +107,7 @@ const WhatWeDo = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/80 leading-relaxed mb-8 max-w-lg"
             >
-              Working together to solve Africa's most complex environmental,
-              industrial, and infrastructure challenges.
+              {tr("Working together to solve Africa's most complex environmental, industrial, and infrastructure challenges.")}
             </motion.p>
 
             <motion.div
@@ -119,7 +119,7 @@ const WhatWeDo = () => {
                 href="#services-grid"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/30"
               >
-                Explore Services <ArrowRight className="w-4 h-4" />
+                {tr("Explore Services")} <ArrowRight className="w-4 h-4" />
               </a>
             </motion.div>
           </div>
@@ -139,10 +139,10 @@ const WhatWeDo = () => {
               transition={{ duration: 0.6 }}
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3">
-                What We Do
+                {tr("What We Do")}
               </p>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Our Service Lines
+                {tr("Our Service Lines")}
               </h2>
             </motion.div>
             <motion.p
@@ -152,8 +152,7 @@ const WhatWeDo = () => {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="mt-4 md:mt-0 text-base text-muted-foreground max-w-sm leading-relaxed"
             >
-              Integrated expertise spanning environment, laboratory, engineering,
-              marine inspection, digital and training.
+              {tr("Integrated expertise spanning environment, laboratory, engineering, marine inspection, digital and training.")}
             </motion.p>
           </div>
 
@@ -210,12 +209,12 @@ const WhatWeDo = () => {
                     ))}
                     {featuredService.subServices.length > 4 && (
                       <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-muted text-muted-foreground group-hover:bg-white/10 group-hover:text-white/80 transition-colors duration-500">
-                        +{featuredService.subServices.length - 4} more
+                        +{featuredService.subServices.length - 4} {tr("more")}
                       </span>
                     )}
                   </div>
                   <Link to={`/what-we-do/${featuredService.slug}`} className="inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-gold transition-colors duration-500 z-20">
-                    Explore service <ArrowRight className="w-4 h-4" />
+                    {tr("Explore service")} <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -258,7 +257,7 @@ const WhatWeDo = () => {
                           {service.shortDesc}
                         </h3>
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white/70 group-hover:text-white transition-colors mt-4">
-                          Explore <ArrowRight className="w-3 h-3" />
+                          {tr("Explore")} <ArrowRight className="w-3 h-3" />
                         </span>
                       </Link>
                     ) : (
@@ -289,7 +288,7 @@ const WhatWeDo = () => {
                             {service.shortDesc}
                           </h3>
                           <span className="inline-flex items-center gap-1 text-xs font-bold text-white/60 group-hover:text-white transition-colors duration-300 mt-3">
-                            Explore <ArrowRight className="w-3 h-3" />
+                            {tr("Explore")} <ArrowRight className="w-3 h-3" />
                           </span>
                         </div>
                       </Link>
@@ -314,10 +313,10 @@ const WhatWeDo = () => {
               transition={{ duration: 0.6 }}
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3">
-                Sectors
+                {tr("Sectors")}
               </p>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Industries We Serve
+                {tr("Industries We Serve")}
               </h2>
             </motion.div>
             <motion.p
@@ -327,7 +326,7 @@ const WhatWeDo = () => {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="mt-4 md:mt-0 text-base text-muted-foreground max-w-sm leading-relaxed"
             >
-              Delivering measurable outcomes across Nigeria, West Africa, and beyond.
+              {tr("Delivering measurable outcomes across Nigeria, West Africa, and beyond.")}
             </motion.p>
           </div>
 

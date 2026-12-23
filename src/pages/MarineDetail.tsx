@@ -13,6 +13,7 @@ import { JsonLd } from "@/seo/JsonLd";
 import { serviceLineSchema, absoluteUrl } from "@/seo/routeMeta";
 import FAQSection from "@/seo/FAQSection";
 import { marineFAQs } from "@/seo/faqData";
+import { LANG, tr } from "@/i18n";
 
 const service = marineService;
 
@@ -30,7 +31,7 @@ const MarineDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: "What We Do", path: "/what-we-do" },
+          { label: tr("What We Do"), path: "/what-we-do" },
           { label: service.title, path: `/what-we-do/${service.slug}` },
         ]}
       />
@@ -40,7 +41,7 @@ const MarineDetail = () => {
         title={service.title}
         description={service.shortDesc}
         image={marineOverview.heroImage}
-        category="ROV & Underwater"
+        category={tr("ROV & Underwater")}
       />
 
       {/* Overview and service index */}
@@ -49,7 +50,7 @@ const MarineDetail = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
             <div className="lg:col-span-5">
               <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.1] text-balance">
-                Inspection evidence from below the waterline.
+                {tr("Inspection evidence from below the waterline.")}
               </h2>
             </div>
             <div className="lg:col-span-7">
@@ -84,7 +85,7 @@ const MarineDetail = () => {
         <div className="navy-gradient rounded-[2rem] px-6 sm:px-10 md:px-14 py-12 md:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <h2 className="lg:col-span-5 text-3xl md:text-5xl font-bold text-white leading-[1.1] text-balance">
-              A record your team can act on.
+              {tr("A record your team can act on.")}
             </h2>
             <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10">
               {marineOverview.record.map((item) => (
@@ -103,7 +104,7 @@ const MarineDetail = () => {
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy-deep font-bold hover:bg-white/90 active:scale-[0.98] transition-all group"
               >
-                Discuss your survey
+                {tr("Discuss your survey")}
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
@@ -111,7 +112,7 @@ const MarineDetail = () => {
                 download
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/40 text-white font-bold hover:bg-white/10 active:scale-[0.98] transition-all group"
               >
-                Download full brochure
+                {LANG === "en" ? "Download full brochure" : tr("Download full brochure (in English)")}
                 <Download className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
               </a>
             </div>
@@ -120,8 +121,8 @@ const MarineDetail = () => {
       </section>
 
       <FAQSection
-        title="Underwater Inspection FAQ"
-        subtitle="What our ROV inspection and survey work covers, and where its limits are."
+        title={tr("Underwater Inspection FAQ")}
+        subtitle={tr("What our ROV inspection and survey work covers, and where its limits are.")}
         faqs={marineFAQs}
       />
 

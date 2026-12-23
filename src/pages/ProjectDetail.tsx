@@ -15,6 +15,7 @@ import PageSEO from "@/seo/PageSEO";
 import { SITE_NAME, SITE_URL, clampDescription } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, webPageSchema } from "@/seo/JsonLd";
+import { LANG, tr } from "@/i18n";
 
 const ProjectDetail = () => {
   const { id } = useParams();
@@ -22,7 +23,7 @@ const ProjectDetail = () => {
 
   // Fetch project from API
   const { data: apiProject, isLoading } = useQuery({
-    queryKey: ['project', id],
+    queryKey: ["project", id],
     queryFn: () => api.getProjectById(id!),
     enabled: !!id,
     retry: 1,
@@ -30,7 +31,7 @@ const ProjectDetail = () => {
 
   // Fetch all projects for related section
   const { data: apiAllProjects } = useQuery({
-    queryKey: ['projects'],
+    queryKey: ["projects"],
     queryFn: api.getProjects,
     retry: 1,
   });
@@ -62,10 +63,10 @@ const ProjectDetail = () => {
   if (!project) {
     return (
       <Layout>
-        <PageSEO title={`Project Not Found | ${SITE_NAME}`} description="Project not found." noindex={true} />
+        <PageSEO title={`${tr("Project not found")} | ${SITE_NAME}`} description={tr("Project not found.")} noindex={true} />
         <div className="container-narrow section-padding text-center">
-          <h1 className="text-2xl font-bold">Project not found</h1>
-          <Link to="/projects" className="text-primary mt-4 inline-block underline">Back to projects</Link>
+          <h1 className="text-2xl font-bold">{tr("Project not found")}</h1>
+          <Link to="/projects" className="text-primary mt-4 inline-block underline">{tr("Back to projects")}</Link>
         </div>
       </Layout>
     );
@@ -95,7 +96,7 @@ const ProjectDetail = () => {
     <Layout>
       <PageSEO
         title={`${project.title} | TPI`}
-        description={clampDescription(project.summary || `${project.title}: an environmental project delivered by TPI in ${project.location}.`)}
+        description={clampDescription(project.summary || tr("{title}: an environmental project delivered by TPI in {location}.", { title: project.title, location: project.location }))}
         keywords={`${project.title}, ${project.category}, ${project.service}, environmental project Nigeria, TPI Nigeria`}
         canonicalPath={`/projects/${project.id}`}
         ogImage={project.heroImage}
@@ -124,13 +125,13 @@ const ProjectDetail = () => {
               className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors group/back"
             >
               <ArrowLeft className="w-5 h-5 transition-transform group-hover/back:-translate-x-1" />
-              <span className="text-sm font-medium">Back to projects</span>
+              <span className="text-sm font-medium">{tr("Back to projects")}</span>
             </Link>
 
             <div className="max-w-4xl space-y-4 md:space-y-6">
               <div className="space-y-2">
                 <span className="text-amber-400 text-xs font-bold uppercase tracking-[0.3em]">
-                  {project.category}
+                  {tr(project.category)}
                 </span>
                 <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1]">
                   {project.title}
@@ -146,21 +147,21 @@ const ProjectDetail = () => {
               <div className="pt-4 md:pt-8 border-t border-white/10 space-y-4 md:space-y-0">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 md:flex md:flex-wrap md:items-center md:gap-x-12 md:gap-y-6">
                   <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 block">Location</span>
+                    <span className="text-[10px] uppercase tracking-widest text-white/50 block">{tr("Location")}</span>
                     <div className="flex items-center gap-2 text-white font-medium text-sm md:text-base">
                       <MapPin className="w-4 h-4 text-primary shrink-0" />
                       <span className="truncate">{project.location}</span>
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 block">Industry</span>
+                    <span className="text-[10px] uppercase tracking-widest text-white/50 block">{tr("Industry")}</span>
                     <div className="flex items-center gap-2 text-white font-medium text-sm md:text-base">
                       <Briefcase className="w-4 h-4 text-primary shrink-0" />
-                      <span className="truncate">{project.industry}</span>
+                      <span className="truncate">{tr(project.industry)}</span>
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 block">Client</span>
+                    <span className="text-[10px] uppercase tracking-widest text-white/50 block">{tr("Client")}</span>
                     <div className="flex items-center gap-2 text-white font-medium text-sm md:text-base">
                       <Users className="w-4 h-4 text-primary shrink-0" />
                       <span className="truncate">{project.client}</span>
@@ -174,7 +175,7 @@ const ProjectDetail = () => {
                 >
                   {copied ? <Check className="w-4 h-4 text-green-400" /> : <Share className="w-4 h-4 text-white" />}
                   <span className="text-xs font-bold uppercase tracking-widest text-white">
-                    {copied ? "Copied" : "Share"}
+                    {copied ? tr("Copied") : tr("Share")}
                   </span>
                 </button>
               </div>
@@ -199,13 +200,13 @@ const ProjectDetail = () => {
                 <div className="h-px bg-border w-24" />
                 <div className="grid grid-cols-1 gap-12">
                   <div className="space-y-4">
-                    <h3 className="text-[11px] font-bold uppercase tracking-widest text-primary">The Challenge</h3>
+                    <h3 className="text-[11px] font-bold uppercase tracking-widest text-primary">{tr("The Challenge")}</h3>
                     <p className="text-muted-foreground leading-relaxed italic border-l-2 border-primary/20 pl-6">
                       {project.problem}
                     </p>
                   </div>
                   <div className="space-y-4">
-                    <h3 className="text-[11px] font-bold uppercase tracking-widest text-primary">The Result</h3>
+                    <h3 className="text-[11px] font-bold uppercase tracking-widest text-primary">{tr("The Result")}</h3>
                     <p className="text-muted-foreground leading-relaxed">
                       {project.result}
                     </p>
@@ -246,7 +247,7 @@ const ProjectDetail = () => {
 
               {/* Final Conclusion */}
               <div className="space-y-6">
-                <h3 className="text-[11px] font-bold uppercase tracking-widest text-primary">Our Approach</h3>
+                <h3 className="text-[11px] font-bold uppercase tracking-widest text-primary">{tr("Our Approach")}</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {project.approach}
                 </p>
@@ -255,7 +256,7 @@ const ProjectDetail = () => {
               {/* Collaborators */}
               {project.collaborators && project.collaborators.length > 0 && (
                 <div className="pt-12 border-t border-border">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-6">Partners & Collaborators</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-6">{tr("Partners & Collaborators")}</span>
                   <p className="text-xs font-medium text-muted-foreground flex flex-wrap gap-x-4 gap-y-2 uppercase tracking-wide">
                     {project.collaborators.join(" / ")}
                   </p>
@@ -269,7 +270,7 @@ const ProjectDetail = () => {
               {/* Delivered List */}
               {project.delivered && project.delivered.length > 0 && (
                 <div className="p-8 rounded-2xl border border-border bg-white shadow-sm space-y-6">
-                  <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground">What we delivered</h4>
+                  <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground">{tr("What we delivered")}</h4>
                   <ul className="space-y-4">
                     {project.delivered.map((item: string, idx: number) => (
                       <li key={idx} className="flex gap-3 text-sm text-muted-foreground leading-snug">
@@ -283,10 +284,10 @@ const ProjectDetail = () => {
 
               {/* Services Section */}
               <div className="p-8 rounded-2xl border border-border bg-white shadow-sm space-y-4">
-                <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground">Industry & Service</h4>
+                <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground">{tr("Industry & Service")}</h4>
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-foreground">Environmental Consulting</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">{project.service} / {project.industry}</p>
+                  <p className="text-sm font-bold text-foreground">{tr("Environmental Consulting")}</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide">{tr(project.service)} / {tr(project.industry)}</p>
                 </div>
               </div>
 
@@ -299,16 +300,16 @@ const ProjectDetail = () => {
                       <MessageSquare className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="text-xl font-bold mb-2 leading-tight">Get in touch with our team</h4>
+                      <h4 className="text-xl font-bold mb-2 leading-tight">{tr("Get in touch with our team")}</h4>
                       <p className="text-white/80 text-sm leading-relaxed">
-                        Speak to one of our regional experts about similar projects or technical requirements.
+                        {tr("Speak to one of our regional experts about similar projects or technical requirements.")}
                       </p>
                     </div>
                     <Link 
                       to="/contact"
                       className="flex items-center justify-between w-full px-6 py-4 rounded-xl bg-white text-primary font-bold text-sm hover:bg-silver transition-colors group"
                     >
-                      Contact our experts
+                      {tr("Contact our experts")}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -326,14 +327,14 @@ const ProjectDetail = () => {
         <div className="w-full">
           <div className="flex flex-col md:flex-row items-end justify-between gap-6 mb-16">
             <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">Case Studies</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground">Explore more {project.service.toLowerCase()} projects</h2>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">{tr("Case Studies")}</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground">{LANG === "en" ? `Explore more ${project.service.toLowerCase()} projects` : tr("Explore more projects")}</h2>
             </div>
             <Link 
               to="/projects" 
               className="px-8 py-3.5 rounded-full border border-border font-bold text-[11px] uppercase tracking-widest hover:bg-primary transition-all hover:text-white"
             >
-              See all projects
+              {tr("See all projects")}
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">

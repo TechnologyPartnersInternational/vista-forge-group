@@ -11,6 +11,7 @@ import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
 import FAQSection from "@/seo/FAQSection";
 import { trainingFAQs } from "@/seo/faqData";
+import { tr } from "@/i18n";
 
 const service = services.find(s => s.slug === "training");
 
@@ -27,20 +28,20 @@ const TrainingDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
-          { label: 'Training', path: '/what-we-do/training' },
+          { label: tr("What We Do"), path: '/what-we-do' },
+          { label: tr("Training"), path: '/what-we-do/training' },
         ]}
       />
       <JsonLd
         data={serviceSchema(
-          'Professional Environmental & HSE Training',
+          tr("Professional Environmental & HSE Training"),
           seo.description,
           `${SITE_URL}/what-we-do/training`
         )}
       />
 
       <ServiceHero 
-        title={service?.title || "Training"}
+        title={service?.title || tr("Training")}
         description={service?.shortDesc || ""}
         image={service?.subServices[0]?.image || ""}
       />
@@ -54,10 +55,10 @@ const TrainingDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">Capacity Building</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Empowering professionals for technical excellence.</h2>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">{tr("Capacity Building")}</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">{tr("Empowering professionals for technical excellence.")}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                TPI provides accredited training programs in ESG, HSE, laboratory management, and technical compliance, building local capacity to meet global industrial standards.
+                {tr("TPI provides accredited training programs in ESG, HSE, laboratory management, and technical compliance, building local capacity to meet global industrial standards.")}
               </p>
             </motion.div>
           </div>
@@ -76,8 +77,8 @@ const TrainingDetail = () => {
 
       {/* FAQ Section */}
       <FAQSection
-        title="Training FAQ"
-        subtitle="Common questions about our professional development and HSE training programs."
+        title={tr("Training FAQ")}
+        subtitle={tr("Common questions about our professional development and HSE training programs.")}
         faqs={trainingFAQs}
       />
 

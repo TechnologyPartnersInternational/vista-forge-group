@@ -4,16 +4,21 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { services } from "@/data/services";
 import TPILogo from "@/assets/GeneralPictures/MainLogo.png";
 import NavPicture from "@/assets/GeneralPictures/NavPicture.png";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { LANG, tr } from "@/i18n";
 
 const navItems = [
-  { label: "What We Do", path: "/what-we-do", hasMega: true },
+  { label: tr("What We Do"), path: "/what-we-do", hasMega: true },
   
-  { label: "Projects", path: "/projects" },
-  { label: "Gallery", path: "/gallery" },
-  { label: "Insights", path: "/insights" },
-  { label: "Company", path: "/company" },
-  { label: "Contact", path: "/contact" },
+  { label: tr("Projects"), path: "/projects" },
+  { label: tr("Gallery"), path: "/gallery" },
+  { label: tr("Insights"), path: "/insights" },
+  { label: tr("Company"), path: "/company" },
+  { label: tr("Contact"), path: "/contact" },
 ];
+
+// French labels are longer, so the menu needs a wider screen before it spreads out.
+const linkPadding = LANG === "fr" ? "px-2.5 2xl:px-4" : "px-2.5 xl:px-4";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -49,13 +54,13 @@ const Navbar = () => {
             >
               <Link
                 to={item.path}
-                className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors rounded-md relative group
+                className={`flex items-center gap-1 ${linkPadding} py-2 text-sm font-medium whitespace-nowrap transition-colors rounded-md relative group
                   ${isActive(item.path) ? "text-primary" : "text-foreground hover:text-primary"}`}
               >
                 {item.label}
                 {item.hasMega && <ChevronDown className="w-3.5 h-3.5" />}
                 {!item.hasMega && (
-                  <span className="absolute left-4 right-4 bottom-1 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></span>
+                  <span className="absolute left-2.5 right-2.5 bottom-1 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></span>
                 )}
               </Link>
             </div>
@@ -63,17 +68,18 @@ const Navbar = () => {
         </div>
 
         {/* CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
+          <LanguageSwitcher className="p-2 text-sm text-foreground hover:text-primary" />
           <Link
             to="/contact"
-            className="hidden md:inline-flex items-center px-5 py-2.5 text-sm font-semibold rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+            className={`hidden md:inline-flex ${LANG === "fr" ? "lg:hidden xl:inline-flex" : ""} items-center px-4 xl:px-5 py-2.5 text-sm font-semibold whitespace-nowrap rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity`}
           >
-            Request a Proposal
+            {tr("Request a Proposal")}
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden p-2 text-foreground"
-            aria-label="Toggle menu"
+            aria-label={tr("Toggle menu")}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -93,22 +99,22 @@ const Navbar = () => {
           <div className="hidden md:flex flex-col w-[25%] relative bg-black overflow-hidden shrink-0">
             <img 
               src={NavPicture} 
-              alt="TPI Operations" 
+              alt={tr("TPI Operations")} 
               className="absolute w-full h-full object-cover opacity-[0.4]"
             />
             <div className="relative z-10 p-8 flex flex-col items-start justify-center h-full">
               <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight mb-4">
-                Nigeria's trusted<br className="hidden lg:block"/> environmental<br className="hidden lg:block"/> consultancy firm
+                {tr("Nigeria's trusted")}<br className="hidden lg:block"/> {tr("environmental")}<br className="hidden lg:block"/> {tr("consultancy firm")}
               </h2>
               <p className="text-base lg:text-lg text-white/90 font-medium mb-8 max-w-sm">
-                With over three decades of experience. Partner with us to Deliver a better world.
+                {tr("With over three decades of experience. Partner with us to Deliver a better world.")}
               </p>
               <Link 
                 to="/what-we-do"
                 onClick={() => setMegaOpen(false)}
                 className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-bold rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
               >
-                Explore more
+                {tr("Explore more")}
               </Link>
             </div>
           </div>
@@ -152,7 +158,7 @@ const Navbar = () => {
                             onClick={(e) => toggleCategory(category.id, e)}
                             className="text-xs font-semibold text-primary hover:text-primary/80 mt-1 flex items-center gap-1 transition-colors"
                           >
-                            {isExpanded ? "Show Less" : "Show More"}
+                            {isExpanded ? tr("Show Less") : tr("Show More")}
                             <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
                           </button>
                         </li>
@@ -188,7 +194,7 @@ const Navbar = () => {
                         setMobileMegaOpen(!mobileMegaOpen);
                       }}
                       className="p-3 mr-2 text-foreground hover:text-primary"
-                      aria-label="Toggle Submenu"
+                      aria-label={tr("Toggle Submenu")}
                     >
                       <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileMegaOpen ? "rotate-180" : ""}`} />
                     </button>
@@ -230,7 +236,7 @@ const Navbar = () => {
               onClick={() => setMobileOpen(false)}
               className="block mt-3 text-center px-5 py-3 text-sm font-semibold rounded-md bg-primary text-primary-foreground"
             >
-              Request a Proposal
+              {tr("Request a Proposal")}
             </Link>
           </div>
         </div>

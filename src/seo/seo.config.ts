@@ -1,3 +1,4 @@
+import { LANG, localize } from "../i18n";
 // ─── Central SEO Configuration ───────────────────────────────────────────────
 // Single source of truth for all SEO metadata across the TPI website.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -43,7 +44,7 @@ export interface PageSEOData {
   ogType?: string;
 }
 
-export const PAGE_SEO: Record<string, PageSEOData> = {
+export const PAGE_SEO: Record<string, PageSEOData> = localize({
   home: {
     title: 'Environmental Consultancy & Engineering in Nigeria & Africa | TPI',
     description:
@@ -194,7 +195,7 @@ export const PAGE_SEO: Record<string, PageSEOData> = {
     keywords: '',
     canonicalPath: '/404',
   },
-};
+});
 
 // ─── Helpers for generated titles & descriptions ────────────────────────────
 // Google shows roughly 60–65 characters of a title and ~160 of a description.
@@ -203,8 +204,8 @@ const TITLE_MAX = 65;
 
 /** "<Topic> in Nigeria | TPI" when it fits, otherwise "<Topic> | TPI". */
 export function localTitle(topic: string, suffix = 'TPI'): string {
-  const withPlace = `${topic} in Nigeria | ${suffix}`;
-  if (!/nigeria|africa/i.test(topic) && withPlace.length <= TITLE_MAX) return withPlace;
+  const withPlace = LANG === 'fr' ? `${topic} en Afrique | ${suffix}` : `${topic} in Nigeria | ${suffix}`;
+  if (!/nigeria|afri[cq]/i.test(topic) && withPlace.length <= TITLE_MAX) return withPlace;
   return `${topic} | ${suffix}`;
 }
 
@@ -219,7 +220,7 @@ export function clampDescription(text: string, max = 160): string {
 /** Add a short "where" line to a description that doesn't name Nigeria/Africa, if it fits. */
 export function localDescription(text: string, max = 160): string {
   const clean = clampDescription(text, max);
-  const where = ' Delivered by TPI across Nigeria and Africa.';
-  if (/nigeria|africa/i.test(clean) || clean.length + where.length > max) return clean;
+  const where = LANG === 'fr' ? ' Par TPI, au Nigeria et en Afrique.' : ' Delivered by TPI across Nigeria and Africa.';
+  if (/nigeria|afri[cq]/i.test(clean) || clean.length + where.length > max) return clean;
   return `${clean.replace(/\.?$/, '.')}${where}`;
 }

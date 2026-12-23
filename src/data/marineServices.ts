@@ -1,5 +1,6 @@
 import { Anchor } from "lucide-react";
 import type { Service } from "./services";
+import { localize } from "../i18n";
 
 // ─── Underwater Inspection & Survey ──────────────────────────────────────────
 // Content adapted from TPI's six ROV & underwater service brochures (2026).
@@ -10,7 +11,7 @@ import type { Service } from "./services";
 
 const M = "/assets/marine";
 
-export const marineService: Service = {
+export const marineService: Service = localize({
   id: "marine",
   title: "Underwater Inspection & Survey",
   slug: "marine-underwater",
@@ -441,7 +442,7 @@ export const marineService: Service = {
       ],
     },
   ],
-};
+});
 
 /**
  * Licensed stand-in photographs (Wikimedia Commons). Replace with TPI's own
@@ -468,7 +469,7 @@ export const creditsFor = (paths: (string | undefined)[]) =>
     .map((key) => ({ key, ...MARINE_PHOTO_CREDITS[key] }));
 
 /** Overview content for the Underwater Inspection & Survey service line page. */
-export const marineOverview = {
+export const marineOverview = localize({
   ogImage: `${M}/og/og-underwater-inspection-survey.jpg`,
   brochure: "/brochures/TPI-Underwater-Inspection-and-Survey-Services.pdf",
   heroImage: `${M}/photo-jacket-underwater.webp`,
@@ -481,4 +482,4 @@ export const marineOverview = {
     { title: "Technical report", desc: "Methods, coverage, data quality, limitations and findings for follow-up." },
   ],
   enquiryShort: "Tell us the asset, its location and water depth. We'll scope the survey.",
-};
+});

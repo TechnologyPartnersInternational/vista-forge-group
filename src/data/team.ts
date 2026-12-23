@@ -3,6 +3,7 @@ import chiedu from "../assets/Executive Board/Mr. Chiedu Ifeadi.jpg";
 import franca from "../assets/Executive Board/Mrs. Franca Ezeana.jpg";
 import edebi from "../assets/Executive Board/Dr. Vaikosen Edebi.jpg";
 import omusuku from "../assets/Executive Board/Mrs. Chinyere Omusuku.jpg";
+import { localize } from "../i18n";
 export interface TeamMember {
   name: string;
   title: string;
@@ -10,7 +11,7 @@ export interface TeamMember {
   image: string;
 }
 
-export const leadership: TeamMember[] = [
+export const leadership: TeamMember[] = localize([
   {
     name: "MR. CHIFUM IFEADI",
     title: "Managing Director / CEO",
@@ -41,12 +42,12 @@ export const leadership: TeamMember[] = [
     bio: "With over twenty years in the oil and gas sector and a Bachelor of Science in Analytical Chemistry, Mrs. C Omusuku stands out for her acumen in laboratory management, environmental analysis, and regulatory compliance. She has actively contributed to numerous environmental projects, including EIAs, EBS, EMPs, ECMs, PIAs, and various sampling and analytical initiatives.",
     image: omusuku,
   },
-];
+]);
 
-export const locations = [
+export const locations = localize([
   { city: "Lagos (Head Office)", address: "52/54 Oluwaleyimu Street, Off Toyin Street, Ikeja, Lagos State, Nigeria", phone: "+234 8033030049" },
   { city: "Lekki", address: "No 7, Salami Eleku Street, Iraboko- Awoyaya, Lagos State.", phone: "234-7052588970" },
   { city: "Port Harcourt", address: "137/139, Abuloma Road, Abuloma, Rivers State, Nigeria.", phone: "234-8033419859" },
   { city: "Warri", address: "Energy Link Road, Ugbuwangue, Warri, Delta State, Nigeria", phone: "+234-8166397755" },
   { city: "Conakry", address: "Bloc 19 Ratoma Dispensaire, Commune de Ratoma Conakry, Guinea.", phone: "+224-627121930" },
-];
+]);

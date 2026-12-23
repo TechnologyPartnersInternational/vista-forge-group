@@ -7,15 +7,16 @@ import heroBg from "@/assets/Featured Projects/IMG-20230620-WA0013.jpg";
 import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
+import { LANG, tr } from "@/i18n";
 
 const categories = [
-  { id: "all", label: "All" },
-  { id: "environments", label: "Environmental" },
-  { id: "laboratory", label: "Laboratory" },
-  { id: "remediation", label: "Remediation" },
-  { id: "waste management", label: "Waste Management" },
-  { id: "training", label: "Training" },
-  { id: "digital solutions", label: "Digital Solutions" },
+  { id: "all", label: tr("All") },
+  { id: "environments", label: tr("Environmental") },
+  { id: "laboratory", label: tr("Laboratory") },
+  { id: "remediation", label: tr("Remediation") },
+  { id: "waste management", label: tr("Waste Management") },
+  { id: "training", label: tr("Training") },
+  { id: "digital solutions", label: tr("Digital Solutions") },
 ];
 
 interface GalleryImage {
@@ -49,7 +50,7 @@ const Gallery = () => {
       if (cursor) queryParams.append('next_cursor', cursor);
 
       const response = await fetch(`/api/gallery?${queryParams.toString()}`);
-      if (!response.ok) throw new Error('Failed to fetch images');
+      if (!response.ok) throw new Error(tr("Failed to fetch images"));
       
       const data = await response.json();
       if (requestId !== latestRequest.current) return;
@@ -95,7 +96,7 @@ const Gallery = () => {
         keywords={PAGE_SEO.gallery.keywords}
         canonicalPath={PAGE_SEO.gallery.canonicalPath}
       />
-      <Breadcrumbs items={[{ label: 'Gallery', path: '/gallery' }]} />
+      <Breadcrumbs items={[{ label: tr("Gallery"), path: '/gallery' }]} />
       {/* Hero Section */}
       <section className="px-4 md:px-10 pt-8 pb-6 bg-mist">
         <motion.div
@@ -107,7 +108,7 @@ const Gallery = () => {
         >
           <img
             src={heroBg}
-            alt="TPI Gallery"
+            alt={tr("TPI Gallery")}
             className="absolute inset-0 w-full h-full object-cover object-[0_30%]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/10" />
@@ -120,7 +121,7 @@ const Gallery = () => {
               className="inline-flex items-center gap-1.5 self-start mb-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Visual Portfolio
+              {tr("Visual Portfolio")}
             </motion.span>
 
             <motion.h1
@@ -129,7 +130,7 @@ const Gallery = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              See TPI at Work
+              {tr("See TPI at Work")}
             </motion.h1>
 
             <motion.p
@@ -138,7 +139,7 @@ const Gallery = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg"
             >
-              Explore our commitment to excellence through a visual journey of our impactful projects.
+              {tr("Explore our commitment to excellence through a visual journey of our impactful projects.")}
             </motion.p>
           </div>
         </motion.div>
@@ -173,7 +174,7 @@ const Gallery = () => {
           {loading && images.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-40 gap-4">
               <Loader2 className="w-10 h-10 text-primary animate-spin" />
-              <p className="text-gray-400 font-medium">Fetching from media library...</p>
+              <p className="text-gray-400 font-medium">{tr("Fetching from media library...")}</p>
             </div>
           ) : (
             <>
@@ -222,7 +223,7 @@ const Gallery = () => {
                     ) : (
                       <Plus className="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" />
                     )}
-                    {loadingMore ? "Loading..." : "Load More Pictures"}
+                    {loadingMore ? tr("Loading...") : tr("Load More Pictures")}
                   </button>
                 </div>
               )}
@@ -232,8 +233,8 @@ const Gallery = () => {
                   <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6 text-gray-300">
                     <Search className="w-10 h-10" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">No pictures found</h3>
-                  <p className="text-gray-500">The folder "{activeCategory}" seems to be empty on Cloudinary.</p>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">{tr("No pictures found")}</h3>
+                  <p className="text-gray-500">{LANG === "en" ? `The folder "${activeCategory}" seems to be empty on Cloudinary.` : tr("No results in “{folder}” yet.", { folder: categories.find((c) => c.id === activeCategory)?.label ?? activeCategory })}</p>
                 </div>
               )}
             </>

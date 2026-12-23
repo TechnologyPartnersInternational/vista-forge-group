@@ -4,6 +4,7 @@ import Carousel2 from "../assets/CarouselImages/Carousel2.jpg";
 import Carousel3 from "../assets/CarouselImages/Carousel3.jpg";
 import Carousel4 from "../assets/CarouselImages/Carousel4.jpg";
 import Carousel5 from "../assets/CarouselImages/Carousel5.jpg";
+import { localize } from "../i18n";
 
 export interface CarouselSlide {
   id: string;
@@ -16,7 +17,7 @@ export interface CarouselSlide {
   duration?: number; // Optional duration override (default 6000ms)
 }
 
-export const carouselData: CarouselSlide[] = [
+export const carouselData: CarouselSlide[] = localize([
   {
     id: "slide-1",
     slideNumber: "01 / 05",
@@ -68,4 +69,4 @@ export const carouselData: CarouselSlide[] = [
     mediaType: "image",
     mediaUrl: Carousel5,
   }
-];
+]);

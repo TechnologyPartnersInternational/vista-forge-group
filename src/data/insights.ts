@@ -1,4 +1,5 @@
 import pointMethaneImg from "@/assets/GeneralPictures/Digital-Methane-Monitoring-Strategy-Improves.jpg";
+import { localize } from "../i18n";
 
 export type InsightType = "Article" | "Issues" | "Story" | "News";
 
@@ -21,7 +22,7 @@ export interface Insight {
   lastUpdated?: string;
 }
 
-export const insights: Insight[] = [
+export const insights: Insight[] = localize([
   {
     id: "ima-gas-field-reaches-final-investment-decision",
     title: "Ima Gas Field Reaches Final Investment Decision",
@@ -387,4 +388,4 @@ If you're planning a project , whether it's a single facility or a large-scale d
       role: "Publication Team",
     },
   },
-];
+]);

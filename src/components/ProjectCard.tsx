@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { tr } from "@/i18n";
 
 interface ProjectCardProps {
   project: Project;
@@ -37,13 +38,13 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
                   : "bg-green-100 text-green-700 group-hover:bg-green-400/20 group-hover:text-green-300"
               }`}
           >
-            {project.status === "ongoing" ? "Ongoing" : "Completed"}
+            {project.status === "ongoing" ? tr("Ongoing") : tr("Completed")}
           </span>
         </div>
 
         {/* Category */}
         <span className="text-[10px] font-semibold uppercase tracking-widest text-primary group-hover:text-gold mb-2 block transition-colors duration-500 truncate">
-          {project.category}
+          {tr(project.category)}
         </span>
 
         {/* Title */}
@@ -62,7 +63,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
             {project.location} · {project.year}
           </span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:text-white transition-colors duration-500">
-            View <ArrowRight className="w-3 h-3" />
+            {tr("View")} <ArrowRight className="w-3 h-3" />
           </span>
         </div>
       </div>

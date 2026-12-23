@@ -1,10 +1,14 @@
-import { createRoot } from "react-dom/client";
-import { HelmetProvider } from "react-helmet-async";
-import App from "./App.tsx";
+import { LANG, setDictionary } from "@/i18n";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
-  <HelmetProvider>
-    <App />
-  </HelmetProvider>
-);
+document.documentElement.lang = LANG;
+
+// The French texts must be registered before the app is imported, because its
+// data modules translate themselves on import (see src/i18n/index.ts).
+const start = async () => {
+  if (LANG === "fr") setDictionary((await import("./i18n/fr.json")).default);
+  const { mount } = await import("./bootstrap");
+  mount(document.getElementById("root")!);
+};
+
+start();

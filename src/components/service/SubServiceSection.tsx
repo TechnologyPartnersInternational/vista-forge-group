@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { tr } from "@/i18n";
 
 interface SubService {
   id: string;
@@ -55,7 +56,7 @@ const SubServiceSection = ({ subService, serviceSlug, index }: SubServiceSection
             className="w-full lg:w-1/2"
           >
             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">
-              {String(index + 1).padStart(2, "0")} / Capability
+              {String(index + 1).padStart(2, "0")} {tr("/ Capability")}
             </span>
             <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-6 leading-tight">
               {subService.title}
@@ -95,7 +96,7 @@ const SubServiceSection = ({ subService, serviceSlug, index }: SubServiceSection
                 to={`/what-we-do/${serviceSlug}/${subService.slug}`}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-navy text-white font-bold rounded-full hover:bg-primary transition-all group shadow-lg shadow-navy/10"
               >
-                Explore Capability <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                {tr("Explore Capability")} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
           </motion.div>

@@ -6,6 +6,7 @@ import PageSEO from "@/seo/PageSEO";
 import { SITE_NAME, SITE_URL, localTitle, localDescription } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
+import { tr } from "@/i18n";
 
 const ServiceDetail = () => {
   const { slug } = useParams();
@@ -14,10 +15,10 @@ const ServiceDetail = () => {
   if (!service) {
     return (
       <Layout>
-        <PageSEO title={`Service Not Found | ${SITE_NAME}`} description="Service not found." noindex={true} />
+        <PageSEO title={`${tr("Service not found")} | ${SITE_NAME}`} description={tr("Service not found.")} noindex={true} />
         <div className="container-narrow section-padding text-center">
-          <h1 className="text-2xl font-bold text-foreground">Service not found</h1>
-          <Link to="/what-we-do" className="text-primary mt-4 inline-block">Back to services</Link>
+          <h1 className="text-2xl font-bold text-foreground">{tr("Service not found")}</h1>
+          <Link to="/what-we-do" className="text-primary mt-4 inline-block">{tr("Back to services")}</Link>
         </div>
       </Layout>
     );
@@ -36,7 +37,7 @@ const ServiceDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
+          { label: tr("What We Do"), path: '/what-we-do' },
           { label: service.title, path: `/what-we-do/${service.slug}` },
         ]}
       />
@@ -51,7 +52,7 @@ const ServiceDetail = () => {
       <section className="navy-gradient">
         <div className="container-narrow section-padding">
           <Link to="/what-we-do" className="inline-flex items-center gap-1 text-sm text-silver hover:text-primary-foreground transition-colors mb-8">
-            <ArrowLeft className="w-4 h-4" /> All Services
+            <ArrowLeft className="w-4 h-4" /> {tr("All Services")}
           </Link>
           <div className="flex items-start gap-6">
             <service.icon className="w-12 h-12 text-silver shrink-0 mt-1" />
@@ -67,7 +68,7 @@ const ServiceDetail = () => {
       {service.subServices && service.subServices.length > 0 && (
         <section className="bg-card">
           <div className="container-narrow section-padding">
-            <h2 className="text-2xl font-bold text-foreground mb-8">Sub-Services</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-8">{tr("Sub-Services")}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {service.subServices.map((sub) => (
                 <div key={sub.slug} className="flex items-start gap-3 p-5 rounded-lg bg-mist border border-border">
@@ -85,11 +86,11 @@ const ServiceDetail = () => {
         <div className="container-narrow section-padding">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 bg-card rounded-lg border border-border">
             <div>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Next Service</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{tr("Next Service")}</p>
               <h3 className="text-xl font-bold text-foreground">{nextService.title}</h3>
             </div>
             <Link to={`/what-we-do/${nextService.slug}`} className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity">
-              Explore <ArrowRight className="w-4 h-4" />
+              {tr("Explore")} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

@@ -1,10 +1,12 @@
 import { Calendar, MapPin, FlaskConical, Users } from "lucide-react";
+import { services } from "@/data/services";
+import { tr } from "@/i18n";
 
 const stats = [
-  { icon: Calendar, value: "Since 1992", label: "Established" },
-  { icon: MapPin, value: "5 Offices", label: "Across West Africa" },
-  { icon: FlaskConical, value: "6 Service Lines", label: "Integrated Solutions" },
-  { icon: Users, value: "500+", label: "Projects Delivered" },
+  { icon: Calendar, value: tr("Since 1992"), label: tr("Established") },
+  { icon: MapPin, value: tr("5 Offices"), label: tr("Across West Africa") },
+  { icon: FlaskConical, value: tr("{n} Service Lines", { n: services.length }), label: tr("Integrated Solutions") },
+  { icon: Users, value: "500+", label: tr("Projects Delivered") },
 ];
 
 const TrustStrip = () => {

@@ -11,6 +11,7 @@ import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
 import FAQSection from "@/seo/FAQSection";
 import { wasteManagementFAQs } from "@/seo/faqData";
+import { tr } from "@/i18n";
 
 const service = services.find(s => s.slug === "waste-management");
 
@@ -27,20 +28,20 @@ const WasteManagementDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
-          { label: 'Waste Management', path: '/what-we-do/waste-management' },
+          { label: tr("What We Do"), path: '/what-we-do' },
+          { label: tr("Waste Management"), path: '/what-we-do/waste-management' },
         ]}
       />
       <JsonLd
         data={serviceSchema(
-          'Waste Management Services',
+          tr("Waste Management Services"),
           seo.description,
           `${SITE_URL}/what-we-do/waste-management`
         )}
       />
 
       <ServiceHero 
-        title={service?.title || "Waste Management"}
+        title={service?.title || tr("Waste Management")}
         description={service?.shortDesc || ""}
         image={"/assets/special-inspection-SK1.jpg"}
       />
@@ -54,10 +55,10 @@ const WasteManagementDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">Resource Recovery</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Innovative waste solutions for a circular economy.</h2>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">{tr("Resource Recovery")}</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">{tr("Innovative waste solutions for a circular economy.")}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                TPI provides end-to-end hazardous and non-hazardous waste management services, focusing on resource recovery, thermal destruction, and ensuring zero-waste-to-landfill targets.
+                {tr("TPI provides end-to-end hazardous and non-hazardous waste management services, focusing on resource recovery, thermal destruction, and ensuring zero-waste-to-landfill targets.")}
               </p>
             </motion.div>
           </div>
@@ -76,8 +77,8 @@ const WasteManagementDetail = () => {
 
       {/* FAQ Section */}
       <FAQSection
-        title="Waste Management FAQ"
-        subtitle="Common questions about waste management and disposal services in Nigeria."
+        title={tr("Waste Management FAQ")}
+        subtitle={tr("Common questions about waste management and disposal services in Nigeria.")}
         faqs={wasteManagementFAQs}
       />
 

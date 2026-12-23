@@ -6,30 +6,31 @@ import image1 from "@/assets/How we work/Align Objectives pic.webp";
 import image2 from "@/assets/How we work/Strategic Design pic.webp";
 import image3 from "@/assets/How we work/Disciplined Delivery pictures.jpg";
 import image4 from "@/assets/How we work/Assure & Improve pictures.jpg";
+import { tr } from "@/i18n";
 
 const steps = [
   {
     num: "01",
-    title: "Align Objectives",
-    desc: "We partner with your leadership and technical teams to clarify strategic objectives, success criteria, and stakeholder expectations across advisory, engineering, and digital domains. By mapping constraints, establishing risk reporting frameworks, and structuring proper project governance, we ensure absolute alignment with both business goals and strict regulatory standards (such as IFC, ESG guidelines, and local environmental laws) from day one.",
+    title: tr("Align Objectives"),
+    desc: tr("We partner with your leadership and technical teams to clarify strategic objectives, success criteria, and stakeholder expectations across advisory, engineering, and digital domains. By mapping constraints, establishing risk reporting frameworks, and structuring proper project governance, we ensure absolute alignment with both business goals and strict regulatory standards (such as IFC, ESG guidelines, and local environmental laws) from day one."),
     image: image1,
   },
   {
     num: "02",
-    title: "Strategic Design",
-    desc: "Our specialists engineer the optimal delivery pathway: constructing detailed work programmes, outlining robust media sampling and analytical testing strategies for our ISO 17025-accredited labs, and designing multidisciplinary engineering or digital architecture solutions. We map asset integrity risks, define strict QA/QC protocols, and allocate elite technical resources,from field scientists and design engineers to IoT specialists,to guarantee scalable, compliant solutions.",
+    title: tr("Strategic Design"),
+    desc: tr("Our specialists engineer the optimal delivery pathway: constructing detailed work programmes, outlining robust media sampling and analytical testing strategies for our ISO 17025-accredited labs, and designing multidisciplinary engineering or digital architecture solutions. We map asset integrity risks, define strict QA/QC protocols, and allocate elite technical resources,from field scientists and design engineers to IoT specialists,to guarantee scalable, compliant solutions."),
     image: image2,
   },
   {
     num: "03",
-    title: "Disciplined Delivery",
-    desc: "We execute with absolute precision across all streams of work. On-site field teams manage complex site characterizations, compliance monitoring, and remediation, while our laboratory technicians process samples utilizing state-of-the-art instrumentation (AAS, GC). Simultaneously, our engineers deliver robust conceptual/FEED designs and asset inspections, while digital specialists deploy secure reporting platforms,all working seamlessly together to produce high-quality, data-driven outputs.",
+    title: tr("Disciplined Delivery"),
+    desc: tr("We execute with absolute precision across all streams of work. On-site field teams manage complex site characterizations, compliance monitoring, and remediation, while our laboratory technicians process samples utilizing state-of-the-art instrumentation (AAS, GC). Simultaneously, our engineers deliver robust conceptual/FEED designs and asset inspections, while digital specialists deploy secure reporting platforms,all working seamlessly together to produce high-quality, data-driven outputs."),
     image: image3,
   },
   {
     num: "04",
-    title: "Assure & Improve",
-    desc: "We validate all results through internal quality checks, proficiency testing, and inter-laboratory comparisons to guarantee data integrity. We document methodologies to support effortless regulatory audits, empower your internal teams through customized technical training (ESG, HSE, Lab Instrumentation), and implement IoT-based monitoring or predictive analytics models to drive continuous improvement and long-term, sustainable asset compliance.",
+    title: tr("Assure & Improve"),
+    desc: tr("We validate all results through internal quality checks, proficiency testing, and inter-laboratory comparisons to guarantee data integrity. We document methodologies to support effortless regulatory audits, empower your internal teams through customized technical training (ESG, HSE, Lab Instrumentation), and implement IoT-based monitoring or predictive analytics models to drive continuous improvement and long-term, sustainable asset compliance."),
     image: image4,
   },
 ];
@@ -77,13 +78,13 @@ const HowWeWork = () => {
         {/* Header */}
         <div className="w-full mb-16 flex flex-col items-start md:items-center justify-center">
           <span className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] mb-4">
-            Our Methodology
+            {tr("Our Methodology")}
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight md:text-center">
-            How We Deliver Excellence
+            {tr("How We Deliver Excellence")}
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl md:text-center">
-            A repeatable, precision-driven delivery system that perfectly scales across advisory consulting, laboratory services, engineering execution, and digital transformation.
+            {tr("A repeatable, precision-driven delivery system that perfectly scales across advisory consulting, laboratory services, engineering execution, and digital transformation.")}
           </p>
         </div>
 
@@ -95,7 +96,7 @@ const HowWeWork = () => {
           {/* Stepper: 1 ··· 2 ··· 3 ··· 4 */}
           <div
             role="tablist"
-            aria-label="Delivery steps"
+            aria-label={tr("Delivery steps")}
             aria-orientation="vertical"
             onKeyDown={handleKeyDown}
             className="flex flex-col lg:row-span-2 lg:h-full"
@@ -188,7 +189,7 @@ const HowWeWork = () => {
                   }`}
                 >
                   <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary block mb-3">
-                    Step {step.num} of {String(steps.length).padStart(2, "0")}
+                    {tr("Step")} {step.num} {tr("of")} {String(steps.length).padStart(2, "0")}
                   </span>
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                     {step.title}

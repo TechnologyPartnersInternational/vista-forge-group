@@ -1,62 +1,63 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { tr } from "@/i18n";
 
 const certificates = [
   {
-    title: "NOSDRA Oil Spill Cleanup & Remediation 2026",
+    title: tr("NOSDRA Oil Spill Cleanup & Remediation 2026"),
     path: "/assets/Certificates/1-Nosdra-oil-spill-cleanup-and-recovery-and-remediation-services-2026_page-0001.jpg",
   },
   {
-    title: "NOSDRA Lab Services 2026",
+    title: tr("NOSDRA Lab Services 2026"),
     path: "/assets/Certificates/2-NOSDRA-LAB-Services-2026_page-0001.jpg",
   },
   {
-    title: "NMDPRA Consultancy EIA/EES/PIA/EBS March 2026",
+    title: tr("NMDPRA Consultancy EIA/EES/PIA/EBS March 2026"),
     path: "/assets/Certificates/NMDPRA-Consultancy-EIA-EES-PIA-EBS-March-2026_page-0001.jpg",
   },
   {
-    title: "NMDPRA Environmental Quality Monitoring Feb 2026",
+    title: tr("NMDPRA Environmental Quality Monitoring Feb 2026"),
     path: "/assets/Certificates/NMDPRA-Environmental-Quality-Monitoring-permit-Feb-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Biomonitoring & Toxicity Studies Feb 2026",
+    title: tr("NUPRC Biomonitoring & Toxicity Studies Feb 2026"),
     path: "/assets/Certificates/NUPRC-Biomonitoring-Toxicity-Bioaccumulation-Studies-Permit-Feb-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC GHG Monitoring Permit March 2026",
+    title: tr("NUPRC GHG Monitoring Permit March 2026"),
     path: "/assets/Certificates/NUPRC-GHG-Monitoring-Permit-March-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Oil Spill Control & Cleanup Sept 2026",
+    title: tr("NUPRC Oil Spill Control & Cleanup Sept 2026"),
     path: "/assets/Certificates/NUPRC-Oil-Spill-Control-Cleanup-Sept-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Air Quality & Meteorological Monitoring Oct 2026",
+    title: tr("NUPRC Air Quality & Meteorological Monitoring Oct 2026"),
     path: "/assets/Certificates/NUPRC-PERMIT-QUALITY-MONITORING-air-quality-and-meteorological-Oct-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Fingerprinting & Gas Analysis Feb 2026",
+    title: tr("NUPRC Fingerprinting & Gas Analysis Feb 2026"),
     path: "/assets/Certificates/NUPRC-PETROLEUM-QUALITY-MONITORING-fingerprinting-and-gas-analysis-Feb-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Soil Remediation Feb 2026",
+    title: tr("NUPRC Soil Remediation Feb 2026"),
     path: "/assets/Certificates/NUPRC-Permit-for-Soil-remediation-Feb-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Water, Soil & Sediment Analysis Oct 2026",
+    title: tr("NUPRC Water, Soil & Sediment Analysis Oct 2026"),
     path: "/assets/Certificates/NUPRC-QUALITY-MONITORING-for-water-soil-sediment-analyses-Oct-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Risk Management Jan 2027",
+    title: tr("NUPRC Risk Management Jan 2027"),
     path: "/assets/Certificates/NUPRC-Risk-Management-Permit-Jan-2027_page-0001.jpg",
   },
   {
-    title: "NUPRC Offshore Studies & Seabed Survey April 2026",
+    title: tr("NUPRC Offshore Studies & Seabed Survey April 2026"),
     path: "/assets/Certificates/NUPRC-TECHNICAL-CONSULTANCY-offshore-Studies-EIA-EES-seabed-survey-april-2026_page-0001.jpg",
   },
   {
-    title: "NUPRC Safety Studies Sept 2026",
+    title: tr("NUPRC Safety Studies Sept 2026"),
     path: "/assets/Certificates/NUPRC-Technical-consultancy-Permit-for-Safety-Studies-Sept-2026_page-0001.jpg",
   },
 ];
@@ -78,22 +79,22 @@ const CertificateCarousel = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-3 block">Compliance</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Our Certifications & Permits</h2>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-3 block">{tr("Compliance")}</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">{tr("Our Certifications & Permits")}</h2>
           </div>
           
           <div className="flex gap-2">
             <button 
               onClick={() => scroll("left")}
               className="p-3 rounded-full border border-border bg-white text-foreground hover:bg-primary hover:text-white transition-all duration-300"
-              aria-label="Previous certificates"
+              aria-label={tr("Previous certificates")}
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button 
               onClick={() => scroll("right")}
               className="p-3 rounded-full border border-border bg-white text-foreground hover:bg-primary hover:text-white transition-all duration-300"
-              aria-label="Next certificates"
+              aria-label={tr("Next certificates")}
             >
               <ChevronRight className="w-5 h-5" />
             </button>

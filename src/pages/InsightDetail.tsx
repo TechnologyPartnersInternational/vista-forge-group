@@ -14,7 +14,8 @@ import CtaBand from "@/components/CtaBand";
 import PageSEO from "@/seo/PageSEO";
 import { SITE_NAME, SITE_URL, clampDescription } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
-import { JsonLd } from "@/seo/JsonLd";
+import { JsonLd, localUrl } from "@/seo/JsonLd";
+import { LOCALE, isTranslated, monthYear, tr } from "@/i18n";
 
 const InsightDetail = () => {
   const { id } = useParams();
@@ -31,7 +32,7 @@ const InsightDetail = () => {
 
   // Fetch insight from API
   const { data: apiInsight, isLoading } = useQuery({
-    queryKey: ['insight', id],
+    queryKey: ["insight", id],
     queryFn: () => api.getInsightById(id!),
     enabled: !!id,
     retry: 1,
@@ -41,7 +42,7 @@ const InsightDetail = () => {
 
   // Fetch all insights for related section
   const { data: apiAllInsights } = useQuery({
-    queryKey: ['insights'],
+    queryKey: ["insights"],
     queryFn: api.getInsights,
     retry: 1,
     staleTime: 5 * 60 * 1000,
@@ -63,10 +64,10 @@ const InsightDetail = () => {
   if (!isLoading && !insight) {
     return (
       <Layout>
-        <PageSEO title={`Article Not Found | ${SITE_NAME}`} description="Article not found." noindex={true} />
+        <PageSEO title={`${tr("Article not found")} | ${SITE_NAME}`} description={tr("Article not found.")} noindex={true} />
         <div className="container-narrow section-padding text-center">
-          <h1 className="text-2xl font-bold">Article not found</h1>
-          <Link to="/insights" className="text-primary mt-4 inline-block underline">Back to insights</Link>
+          <h1 className="text-2xl font-bold">{tr("Article not found")}</h1>
+          <Link to="/insights" className="text-primary mt-4 inline-block underline">{tr("Back to insights")}</Link>
         </div>
       </Layout>
     );
@@ -96,6 +97,8 @@ const InsightDetail = () => {
     .filter((i) => i.id !== id)
     .slice(0, 4);
 
+  // Articles added in the admin panel have no French text until one is written.
+  const englishOnly = !!insight && !isTranslated(insight.title);
   const hasRelated = categoryRelatedInsights.length > 0;
   const displayInsights = hasRelated ? categoryRelatedInsights : fallbackInsights;
 
@@ -105,11 +108,12 @@ const InsightDetail = () => {
         <>
           <PageSEO
             title={`${insight.title} | TPI`}
-            description={clampDescription(insight.excerpt || `${insight.title}: environmental insight from Technology Partners International (TPI), Nigeria.`)}
+            description={clampDescription(insight.excerpt || tr("{title}: environmental insight from Technology Partners International (TPI), Nigeria.", { title: insight.title }))}
             keywords={`${insight.category}, environmental news Nigeria, TPI insights, ${insight.author?.name || 'TPI'}`}
             canonicalPath={`/insights/${insight.id}`}
             ogImage={insight.bannerImage}
             ogType="article"
+            englishOnly={englishOnly}
           />
           <JsonLd
             data={{
@@ -133,7 +137,7 @@ const InsightDetail = () => {
               },
               mainEntityOfPage: {
                 '@type': 'WebPage',
-                '@id': `${SITE_URL}/insights/${insight.id}`,
+                '@id': localUrl(`${SITE_URL}/insights/${insight.id}`),
               },
             }}
           />
@@ -147,7 +151,7 @@ const InsightDetail = () => {
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-12 group"
           >
             <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-            <span className="text-sm font-medium">Back to insights</span>
+            <span className="text-sm font-medium">{tr("Back to insights")}</span>
           </Link>
 
           {!insight || isTransitioning ? (
@@ -189,11 +193,11 @@ const InsightDetail = () => {
               <div className="flex flex-wrap items-center gap-4">
                 <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full border border-primary/10">
                   <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  {insight.type}
+                  {tr(insight.type)}
                 </span>
                 <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
                   <Clock className="w-3.5 h-3.5" />
-                  {insight.readTime} Read
+                  {tr("{time} read", { time: insight.readTime })}
                 </span>
               </div>
               
@@ -203,6 +207,9 @@ const InsightDetail = () => {
               <p className="text-xl text-muted-foreground leading-relaxed">
                 {insight.excerpt}
               </p>
+              {englishOnly && (
+                <p className="text-sm font-medium text-primary">{tr("This article is available in English only.")}</p>
+              )}
             </div>
 
             {/* Right Featured Image */}
@@ -247,7 +254,7 @@ const InsightDetail = () => {
                 {insight.content.split("\n\n").map((para, i) => {
                   if (para.startsWith("[IMG]") && para.endsWith("[/IMG]")) {
                     const url = para.slice(5, -6);
-                    return <img key={i} src={url} alt="Article visual" className="w-full rounded-2xl my-8 object-cover shadow-md" />;
+                    return <img key={i} src={url} alt={tr("Article visual")} className="w-full rounded-2xl my-8 object-cover shadow-md" />;
                   }
                   
                   const renderFormattedText = (text: string) => {
@@ -290,7 +297,7 @@ const InsightDetail = () => {
                     <div className="flex flex-wrap gap-3">
                       {insight.category.split(",").map((tag, idx) => (
                         <span key={idx} className="px-4 py-2 bg-mist rounded-full text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                          {tag.trim()}
+                          {tr(tag.trim())}
                         </span>
                       ))}
                     </div>
@@ -308,19 +315,19 @@ const InsightDetail = () => {
                       </div>
                       <div>
                         <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">
-                          {insight.author?.role || "Publication Team"}
+                          {insight.author?.role || tr("Publication Team")}
                         </span>
                         <p className="text-lg font-bold text-foreground">
-                          {insight.author?.name || "TPI Insights"}
+                          {insight.author?.name || tr("TPI Insights")}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-8">
                       <div className="text-right hidden md:block">
-                        <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Last updated</span>
+                        <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">{tr("Last updated")}</span>
                         <p className="text-sm font-bold text-foreground">
-                          {insight.lastUpdated || (insight.date ? new Date(insight.date).toLocaleDateString("en-US", { month: 'long', year: 'numeric' }) : 'Recently')}
+                          {insight.lastUpdated || insight.date ? monthYear(insight.lastUpdated || insight.date) : tr("Recently")}
                         </p>
                       </div>
                       <button 
@@ -342,7 +349,7 @@ const InsightDetail = () => {
                           )}
                         </AnimatePresence>
                         <span className="text-[11px] font-bold uppercase tracking-widest text-foreground">
-                          {copied ? "Copied" : "Share"}
+                          {copied ? tr("Copied") : tr("Share")}
                         </span>
                       </button>
                     </div>
@@ -367,16 +374,16 @@ const InsightDetail = () => {
                       <MessageSquare className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="text-xl font-bold mb-2 leading-tight">Get in touch with our team</h4>
+                      <h4 className="text-xl font-bold mb-2 leading-tight">{tr("Get in touch with our team")}</h4>
                       <p className="text-white/80 text-sm leading-relaxed">
-                        Speak to one of our experts about the technical insights shared in this publication.
+                        {tr("Speak to one of our experts about the technical insights shared in this publication.")}
                       </p>
                     </div>
                     <Link 
                       to="/contact"
                       className="flex items-center justify-between w-full px-6 py-4 rounded-xl bg-white text-primary font-bold text-sm hover:bg-silver transition-colors group"
                     >
-                      Contact our experts
+                      {tr("Contact our experts")}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -385,10 +392,10 @@ const InsightDetail = () => {
                   <div className="mt-8 p-8 rounded-2xl border border-border bg-white shadow-sm space-y-4">
                     <div className="flex items-center gap-2 text-primary">
                       <Calendar className="w-4 h-4" />
-                      <span className="text-[10px] font-bold uppercase tracking-widest">Date Published</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest">{tr("Date Published")}</span>
                     </div>
                     <p className="text-sm font-bold text-foreground">
-                      {insight.date ? new Date(insight.date).toLocaleDateString("en-GB", { day: 'numeric', month: 'long', year: 'numeric' }) : 'Recently'}
+                      {insight.date ? new Date(insight.date).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }) : tr("Recently")}
                     </p>
                   </div>
                 </div>
@@ -403,13 +410,13 @@ const InsightDetail = () => {
         <div className="w-full px-4 md:px-10">
           <div className="flex flex-col md:flex-row items-end justify-between gap-6 mb-16">
             <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">Related Analysis</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">{tr("Related Analysis")}</span>
               <h2 className="text-3xl md:text-5xl font-bold text-foreground">
-                {hasRelated ? "Explore more insights" : "More from TPI Insights"}
+                {hasRelated ? tr("Explore more insights") : tr("More from TPI Insights")}
               </h2>
               {!hasRelated && (
                 <p className="text-muted-foreground text-sm italic">
-                  There are currently no direct related insights for this topic, but you might find these interesting.
+                  {tr("There are currently no direct related insights for this topic, but you might find these interesting.")}
                 </p>
               )}
             </div>
@@ -417,7 +424,7 @@ const InsightDetail = () => {
               to="/insights" 
               className="px-8 py-3.5 rounded-full border border-border font-bold text-[11px] uppercase tracking-widest hover:bg-primary transition-all hover:text-white"
             >
-              See all analysis
+              {tr("See all analysis")}
             </Link>
           </div>
           
