@@ -128,7 +128,7 @@ const InsightDetail = () => {
                 name: SITE_NAME,
                 logo: {
                   '@type': 'ImageObject',
-                  url: `${SITE_URL}/og-image.jpg`,
+                  url: `${SITE_URL}/logo.png`,
                 },
               },
               mainEntityOfPage: {

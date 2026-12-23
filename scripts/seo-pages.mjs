@@ -31,7 +31,7 @@ esbuild.buildSync({
   outfile: bundle,
   logLevel: "error",
 });
-const { buildRouteMetas, absoluteUrl, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } = await import(
+const { buildRouteMetas, homeMeta, absoluteUrl, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } = await import(
   pathToFileURL(bundle).href + `?t=${Date.now()}`
 );
 
@@ -68,15 +68,16 @@ function render(meta) {
     `<meta data-rh="true" name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta data-rh="true" name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta data-rh="true" name="twitter:image" content="${esc(image)}" />`,
-    ...meta.jsonLd.map(jsonLd),
+    ...(meta.jsonLd ?? []).map(jsonLd),
   ].join("\n    ");
 
-  const noscript = `<noscript>
+  // The homepage keeps the fallback content already in index.html.
+  const noscript = meta.h1 && `<noscript>
       <div>
         <h1>${esc(meta.h1)}</h1>
         <p>${esc(meta.summary)}</p>
         ${meta.points?.length ? `<ul>${meta.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-        <ul>${meta.links.map((l) => `<li><a href="${esc(SITE_URL + l.path)}">${esc(l.label)}</a></li>`).join("")}</ul>
+        <ul>${(meta.links ?? []).map((l) => `<li><a href="${esc(SITE_URL + l.path)}">${esc(l.label)}</a></li>`).join("")}</ul>
         <p>Technology Partners International (TPI), Lagos, Nigeria. Email: info@tpinigeria.com. <a href="${SITE_URL}/contact">Contact TPI</a></p>
       </div>
     </noscript>`;
@@ -97,7 +98,7 @@ function render(meta) {
     `<meta data-rh="true" name="keywords" content="${esc(meta.keywords || "")}" />`,
     "meta keywords",
   );
-  swap(/<noscript>[\s\S]*?<\/noscript>/, noscript, "<noscript> fallback");
+  if (noscript) swap(/<noscript>[\s\S]*?<\/noscript>/, noscript, "<noscript> fallback");
   swap(/<\/head>/, `    ${head}\n  </head>`, "</head>");
   return html;
 }
@@ -112,4 +113,5 @@ for (const meta of routes) {
   fs.writeFileSync(`${dir}.html`, html);
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
-console.log(`seo-pages: wrote static HTML for ${routes.length} routes`);
+fs.writeFileSync(shellPath, render(homeMeta));
+console.log(`seo-pages: wrote static HTML for the homepage and ${routes.length} routes`);

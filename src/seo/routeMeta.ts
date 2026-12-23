@@ -85,6 +85,14 @@ export function serviceLineSchema(service: Service, description: string) {
 const crumbs = (items: { name: string; path: string }[]) =>
   breadcrumbSchema([{ name: "Home", path: "/" }, ...items].map((i) => ({ name: i.name, url: `${SITE_URL}${i.path}` })));
 
+/** Homepage metadata; its JSON-LD and no-JavaScript content live in index.html. */
+export const homeMeta: PageMeta & { path: string } = {
+  path: "/",
+  title: PAGE_SEO.home.title,
+  description: PAGE_SEO.home.description,
+  keywords: PAGE_SEO.home.keywords,
+};
+
 /** Every public route with static metadata (CMS detail pages are left to the client). */
 export function buildRouteMetas(): RouteMeta[] {
   const routes: RouteMeta[] = [];

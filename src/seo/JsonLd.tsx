@@ -42,7 +42,7 @@ export function organizationSchema() {
     name: SITE_NAME,
     alternateName: [SITE_SHORT_NAME, 'TPI', 'Technology Partners International Nigeria Limited', 'TPI Group'],
     url: SITE_URL,
-    logo: `${SITE_URL}/og-image.jpg`,
+    logo: `${SITE_URL}/logo.png`,
     foundingDate: FOUNDING_YEAR,
     description:
       'Technology Partners International (TPI) is Nigeria\'s leading environmental consultancy and engineering company. Established in 1992, TPI provides ISO-certified environmental impact assessment (EIA), environmental compliance monitoring, laboratory testing, waste management, engineering, ROV underwater inspection and survey, digital solutions, and professional training services across Nigeria and West Africa.',

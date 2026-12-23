@@ -1,66 +1,198 @@
 {
   "trailingSlash": false,
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/company",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/laboratory-services",
+      "destination": "/what-we-do/laboratory",
+      "permanent": true
+    },
+    {
+      "source": "/laboratory-program",
+      "destination": "/what-we-do/laboratory",
+      "permanent": true
+    },
+    {
+      "source": "/category/laboratory",
+      "destination": "/what-we-do/laboratory",
+      "permanent": true
+    },
+    {
+      "source": "/environment-landing-page",
+      "destination": "/what-we-do/environment",
+      "permanent": true
+    },
+    {
+      "source": "/enviromental-program",
+      "destination": "/what-we-do/environment",
+      "permanent": true
+    },
+    {
+      "source": "/category/eniromental",
+      "destination": "/what-we-do/environment",
+      "permanent": true
+    },
+    {
+      "source": "/health-program",
+      "destination": "/what-we-do/environment/health-social-engagement",
+      "permanent": true
+    },
+    {
+      "source": "/environmental-impact-assessment-projects",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/category/digital",
+      "destination": "/what-we-do/digital-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/new/digital-solutions",
+      "destination": "/what-we-do/digital-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/traning",
+      "destination": "/what-we-do/training",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/epc-asset-integrity-services-in-nigeria",
+      "destination": "/what-we-do/engineering",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/environmental-planning-and-management",
+      "destination": "/what-we-do/environment/environmental-planning-management",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/environmental-compliance-monitoring-ecm",
+      "destination": "/what-we-do/environment/environmental-compliance-monitoring",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/environmental-site-assessment-characterization",
+      "destination": "/what-we-do/environment/environmental-site-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/climate-change-sustainability-ghg-reporting",
+      "destination": "/what-we-do/environment/climate-change-sustainability",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/health-social-engagement-and-resettlement",
+      "destination": "/what-we-do/environment/health-social-engagement",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/hydrological-hydrogeological-services",
+      "destination": "/what-we-do/environment/hydrological-services",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/geophysical-geotechnical-services",
+      "destination": "/what-we-do/environment/geophysical-services",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/environment/geographic-information-system-gis-services",
+      "destination": "/what-we-do/environment/gis-services",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/laboratory/remote-mobile-laboratory-services",
+      "destination": "/what-we-do/laboratory/remote-mobile-laboratory",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/laboratory/eco-toxicity-bioaccumulation-biodegradability",
+      "destination": "/what-we-do/laboratory/eco-toxicity",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-do/laboratory/production-chemistry-petroleum-product-testing-crude-oil-assays",
+      "destination": "/what-we-do/laboratory/production-chemistry",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/what-we-do",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/what-we-do/:service",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/what-we-do/:service/:subService",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/projects",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/projects/:id",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/insights",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/insights/:id",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/company",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/privacy-policy",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/gallery",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/verify",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/tpi-admin-portal",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/admin",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     },
     {
       "source": "/admin/:section",
-      "destination": "/index.html"
+      "destination": "/app-shell"
     }
   ],
   "headers": [
