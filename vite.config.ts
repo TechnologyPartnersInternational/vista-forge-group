@@ -13,6 +13,12 @@ const spaNotFoundPage = (): Plugin => ({
   closeBundle() {
     const dist = path.resolve(__dirname, "dist");
     fs.copyFileSync(path.join(dist, "index.html"), path.join(dist, "404.html"));
+    // Fallback for app routes without a file of their own (/projects/:id,
+    // /insights/:id, /admin/*); vercel.json rewrites to it. It is separate from
+    // index.html because that file carries the homepage's canonical URL, and it
+    // is referenced as "/app-shell": with "cleanUrls", a rewrite to a path
+    // ending in .html returns a 404.
+    fs.copyFileSync(path.join(dist, "index.html"), path.join(dist, "app-shell.html"));
   },
 });
 
