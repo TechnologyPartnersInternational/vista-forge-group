@@ -9,6 +9,7 @@ import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import ContactFAQSection from "@/seo/ContactFAQSection";
+import { tr } from "@/i18n";
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -34,11 +35,11 @@ const Contact = () => {
         body: JSON.stringify(form),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Something went wrong.");
+      if (!res.ok) throw new Error(data.message || tr("Something went wrong."));
       setSubmitted(true);
       setForm({ name: "", email: "", company: "", phone: "", service: "", message: "" });
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to send. Please try again.");
+      setError(err instanceof Error ? tr(err.message) : tr("Failed to send. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -52,7 +53,7 @@ const Contact = () => {
         keywords={PAGE_SEO.contact.keywords}
         canonicalPath={PAGE_SEO.contact.canonicalPath}
       />
-      <Breadcrumbs items={[{ label: 'Contact', path: '/contact' }]} />
+      <Breadcrumbs items={[{ label: tr("Contact"), path: '/contact' }]} />
 
       {/* ── Hero ───────────────────────────────────────────────────────────── */}
       <section className="px-4 md:px-10 pt-8 pb-6 bg-mist">
@@ -65,7 +66,7 @@ const Contact = () => {
         >
           <img
             src={heroBg}
-            alt="Contact TPI"
+            alt={tr("Contact TPI")}
             className="absolute inset-0 w-full h-full object-cover object-[0_40%]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
@@ -78,7 +79,7 @@ const Contact = () => {
               className="inline-flex items-center gap-1.5 self-start mb-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Get in Touch
+              {tr("Get in Touch")}
             </motion.span>
 
             <motion.h1
@@ -87,8 +88,8 @@ const Contact = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              Partner with <br className="hidden md:block" />
-              West Africa's Experts
+              {tr("Partner with")} <br className="hidden md:block" />
+              {tr("West Africa's Experts")}
             </motion.h1>
 
             <motion.p
@@ -97,8 +98,7 @@ const Contact = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/80 leading-relaxed mb-8 max-w-lg"
             >
-              Ready to discuss your technical requirements? Our specialists are here 
-              to provide engineering, environmental, and digital solutions tailored to your project.
+              {tr("Ready to discuss your technical requirements? Our specialists are here to provide engineering, environmental, and digital solutions tailored to your project.")}
             </motion.p>
           </div>
         </motion.div>
@@ -113,14 +113,13 @@ const Contact = () => {
             <div className="lg:col-span-7">
               <div className="space-y-6 mb-10">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
-                  Enquiry Form
+                  {tr("Enquiry Form")}
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-                  How can we help?
+                  {tr("How can we help?")}
                 </h2>
                 <p className="text-muted-foreground text-sm md:text-base max-w-xl">
-                  Fill out the form below and a representative from the relevant 
-                  service division will contact you within one business day.
+                  {tr("Fill out the form below and a representative from the relevant service division will contact you within one business day.")}
                 </p>
               </div>
 
@@ -136,15 +135,15 @@ const Contact = () => {
                       <div className="w-20 h-20 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 className="w-10 h-10 text-green-500" />
                       </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3">Enquiry Received</h3>
+                      <h3 className="text-2xl font-bold text-foreground mb-3">{tr("Enquiry Received")}</h3>
                       <p className="text-muted-foreground text-sm max-w-xs mx-auto mb-8">
-                        Thank you for reaching out. One of our specialists will be in touch shortly.
+                        {tr("Thank you for reaching out. One of our specialists will be in touch shortly.")}
                       </p>
                       <button
                         onClick={() => setSubmitted(false)}
                         className="text-primary text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4"
                       >
-                        Send another message
+                        {tr("Send another message")}
                       </button>
                     </motion.div>
                   ) : (
@@ -159,18 +158,18 @@ const Contact = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <label className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 ml-1">
-                            Full Name *
+                            {tr("Full Name *")}
                           </label>
                           <input
                             type="text" required value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             className="w-full px-5 py-4 rounded-xl border border-border bg-white text-foreground text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all duration-300 placeholder:text-muted-foreground/50"
-                            placeholder="e.g. Adebayo Ogunlade"
+                            placeholder={tr("e.g. Adebayo Ogunlade")}
                           />
                         </div>
                         <div className="space-y-2">
                           <label className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 ml-1">
-                            Email Address *
+                            {tr("Email Address *")}
                           </label>
                           <input
                             type="email" required value={form.email}
@@ -184,18 +183,18 @@ const Contact = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <label className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 ml-1">
-                            Company
+                            {tr("Company")}
                           </label>
                           <input
                             type="text" value={form.company}
                             onChange={(e) => setForm({ ...form, company: e.target.value })}
                             className="w-full px-5 py-4 rounded-xl border border-border bg-white text-foreground text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all duration-300 placeholder:text-muted-foreground/50"
-                            placeholder="Your Organization"
+                            placeholder={tr("Your Organization")}
                           />
                         </div>
                         <div className="space-y-2">
                           <label className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 ml-1">
-                            Phone
+                            {tr("Phone")}
                           </label>
                           <input
                             type="tel" value={form.phone}
@@ -208,30 +207,30 @@ const Contact = () => {
 
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 ml-1">
-                          Service Interest
+                          {tr("Service Interest")}
                         </label>
                         <select
                           value={form.service}
                           onChange={(e) => setForm({ ...form, service: e.target.value })}
                           className="w-full px-5 py-4 rounded-xl border border-border bg-white text-foreground text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all duration-300 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25em_1.25em] bg-[right_1.25rem_center] bg-no-repeat"
                         >
-                          <option value="">Select a service</option>
+                          <option value="">{tr("Select a service")}</option>
                           {services.map((s) => (
                             <option key={s.id} value={s.title}>{s.title}</option>
                           ))}
-                          <option value="Multiple">Multiple Services</option>
+                          <option value="Multiple">{tr("Multiple Services")}</option>
                         </select>
                       </div>
 
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-foreground/70 ml-1">
-                          Message *
+                          {tr("Message *")}
                         </label>
                         <textarea
                           required rows={5} value={form.message}
                           onChange={(e) => setForm({ ...form, message: e.target.value })}
                           className="w-full px-5 py-4 rounded-xl border border-border bg-white text-foreground text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all duration-300 placeholder:text-muted-foreground/50 resize-none"
-                          placeholder="Briefly describe your requirements..."
+                          placeholder={tr("Briefly describe your requirements...")}
                         />
                       </div>
 
@@ -244,7 +243,7 @@ const Contact = () => {
                         disabled={loading}
                         className="w-full md:w-auto px-10 py-4 text-xs font-bold tracking-widest uppercase rounded-full bg-primary text-white hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/20 flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed"
                       >
-                        {loading ? "Sending…" : "Submit Enquiry"}
+                        {loading ? tr("Sending…") : tr("Submit Enquiry")}
                         {!loading && <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />}
                       </button>
                     </motion.form>
@@ -257,10 +256,10 @@ const Contact = () => {
             <div className="lg:col-span-5 space-y-10">
               <div className="space-y-6">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
-                  Technical Hubs
+                  {tr("Technical Hubs")}
                 </span>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-                  Our Presence
+                  {tr("Our Presence")}
                 </h2>
               </div>
 
@@ -293,10 +292,10 @@ const Contact = () => {
                       <div className="p-2 rounded-lg bg-white/10">
                         <Mail className="w-4 h-4 text-primary" />
                       </div>
-                      <h3 className="text-sm font-bold">Direct Email</h3>
+                      <h3 className="text-sm font-bold">{tr("Direct Email")}</h3>
                     </div>
                     <p className="text-silver text-xs mb-4">
-                      For general enquiries or partnership opportunities.
+                      {tr("For general enquiries or partnership opportunities.")}
                     </p>
                     <div className="flex flex-col gap-1">
                       <a 

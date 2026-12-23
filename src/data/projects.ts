@@ -11,6 +11,7 @@ import projectRemediation from "@/assets/Featured Projects/niger-delta-field-sit
 // import projectLab from "@/assets/Featured Projects/file-13323803-870x580-1.png";
 import projectEes from "@/assets/Featured Projects/dangote-fertilizer-plant.jpg";
 import projectEbs from "@/assets/GeneralPictures/Importance-Of-Technology-In-Oil-And-Gas-Industry.jpg";
+import { localize } from "../i18n";
 
 export interface Project {
   id: string;
@@ -43,7 +44,7 @@ export interface Project {
   galleryImages?: string[];
 }
 
-export const projects: Project[] = [
+export const projects: Project[] = localize([
   // ─── FEATURED (used in FeaturedProjects component) ────────────────────────
     {
     id: "dangote-fertilizer-ees",
@@ -486,6 +487,6 @@ export const projects: Project[] = [
   //     { label: "Citizens Served", value: "400K+" },
   //   ],
   // },
-];
+]);
 
 export type { Project as ProjectType };

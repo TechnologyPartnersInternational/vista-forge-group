@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { tr } from "@/i18n";
 
 interface ServiceHeroProps {
   title: string;
@@ -9,7 +10,7 @@ interface ServiceHeroProps {
   category?: string;
 }
 
-const ServiceHero = ({ title, description, image, category = "Service Detail" }: ServiceHeroProps) => {
+const ServiceHero = ({ title, description, image, category = tr("Service Detail") }: ServiceHeroProps) => {
   return (
     <section className="px-4 md:px-10 pt-8 pb-6 bg-mist">
       <motion.div
@@ -37,7 +38,7 @@ const ServiceHero = ({ title, description, image, category = "Service Detail" }:
               to="/what-we-do"
               className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm font-medium"
             >
-              <ArrowLeft className="w-4 h-4" /> Back to What We Do
+              <ArrowLeft className="w-4 h-4" /> {tr("Back to What We Do")}
             </Link>
             
             <span className="inline-flex items-center gap-1.5 self-start px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm">

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { carouselData } from "@/data/carousel";
+import { tr } from "@/i18n";
 
 const HeroCarousel = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -105,7 +106,7 @@ const HeroCarousel = () => {
             className="block w-8 h-[2px] rounded-full flex-shrink-0"
           />
           <span className="text-white/55 text-xs font-semibold tracking-[0.22em] uppercase">
-            Technology Partners International
+            {tr("Technology Partners International")}
           </span>
         </div>
 
@@ -142,7 +143,7 @@ const HeroCarousel = () => {
                 to="/what-we-do"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-semibold bg-white text-gray-900 rounded-full hover:bg-white/90 transition-all duration-300 shadow-xl group"
               >
-                Explore Our Work
+                {tr("Explore Our Work")}
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
@@ -158,7 +159,7 @@ const HeroCarousel = () => {
             <button
               key={s.id}
               onClick={() => goToSlide(i)}
-              aria-label={`Go to slide ${i + 1}: ${s.navTitle}`}
+              aria-label={tr("Go to slide {n}: {title}", { n: i + 1, title: s.navTitle })}
               className="relative flex items-center justify-center group"
             >
               <span
@@ -194,7 +195,7 @@ const HeroCarousel = () => {
             </span>
           </div>
           <span className="text-white/25 text-xs tracking-[0.2em] font-medium">
-            EST. 1992
+            {tr("EST. 1992")}
           </span>
         </div>
         {/* Gold progress line */}

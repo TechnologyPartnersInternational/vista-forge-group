@@ -1,3 +1,4 @@
+import { localize } from "@/i18n";
 import { adminSession } from "./adminSession";
 
 const API_URL = import.meta.env.VITE_API_URL || '/api';
@@ -106,9 +107,9 @@ export const api = {
       "Login failed",
     ),
 
-  getProjects: () => request<ProjectData[]>("/projects", {}, "Failed to fetch projects"),
+  getProjects: () => request<ProjectData[]>("/projects", {}, "Failed to fetch projects").then(localize),
   getProjectById: (id: string) =>
-    request<ProjectData>(`/projects/${encode(id)}`, {}, "Failed to fetch project"),
+    request<ProjectData>(`/projects/${encode(id)}`, {}, "Failed to fetch project").then(localize),
   createProject: (data: Partial<ProjectData>) =>
     request<ProjectData>("/projects", { method: "POST", body: JSON.stringify(data) }, "Failed to create project"),
   updateProject: (id: string, data: Partial<ProjectData>) =>
@@ -116,9 +117,9 @@ export const api = {
   deleteProject: (id: string) =>
     request<{ message: string }>(`/projects/${encode(id)}`, { method: "DELETE" }, "Failed to delete project"),
 
-  getInsights: () => request<InsightData[]>("/insights", {}, "Failed to fetch insights"),
+  getInsights: () => request<InsightData[]>("/insights", {}, "Failed to fetch insights").then(localize),
   getInsightById: (id: string) =>
-    request<InsightData>(`/insights/${encode(id)}`, {}, "Failed to fetch insight"),
+    request<InsightData>(`/insights/${encode(id)}`, {}, "Failed to fetch insight").then(localize),
   createInsight: (data: Partial<InsightData>) =>
     request<InsightData>("/insights", { method: "POST", body: JSON.stringify(data) }, "Failed to create insight"),
   updateInsight: (id: string, data: Partial<InsightData>) =>

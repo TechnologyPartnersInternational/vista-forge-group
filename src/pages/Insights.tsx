@@ -12,6 +12,7 @@ import heroBg from "@/assets/Projects/insights-hero-bg.png";
 import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
+import { LOCALE, tr } from "@/i18n";
 
 // ── Filter constants ────────────────────────────────────────────────────────
 const TYPE_FILTERS = ["All", "Article", "Issues", "Story", "News"] as const;
@@ -55,7 +56,7 @@ const Insights = () => {
 
   // Fetch insights from API
   const { data: apiInsights, isLoading } = useQuery({
-    queryKey: ['insights'],
+    queryKey: ["insights"],
     queryFn: api.getInsights,
     retry: 1,
   });
@@ -88,7 +89,7 @@ const Insights = () => {
             !searchTerm ||
             ins.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
             ins.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            ins.category.toLowerCase().includes(searchTerm.toLowerCase());
+            tr(ins.category).toLowerCase().includes(searchTerm.toLowerCase());
           return matchType && matchCat && matchSearch;
         })
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
@@ -103,7 +104,7 @@ const Insights = () => {
         keywords={PAGE_SEO.insights.keywords}
         canonicalPath={PAGE_SEO.insights.canonicalPath}
       />
-      <Breadcrumbs items={[{ label: 'Insights', path: '/insights' }]} />
+      <Breadcrumbs items={[{ label: tr("Insights"), path: '/insights' }]} />
       {/* ── Hero ───────────────────────────────────────────────────────────── */}
       <section className="px-4 md:px-10 pt-8 pb-6 bg-mist">
         <motion.div
@@ -115,7 +116,7 @@ const Insights = () => {
         >
           <img
             src={heroBg}
-            alt="TPI Insights"
+            alt={tr("TPI Insights")}
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
@@ -128,7 +129,7 @@ const Insights = () => {
               className="inline-flex items-center gap-1.5 self-start mb-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Knowledge Hub
+              {tr("Knowledge Hub")}
             </motion.span>
 
             <motion.h1
@@ -137,9 +138,9 @@ const Insights = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              Expert Perspectives,{" "}
+              {tr("Expert Perspectives,")}{" "}
               <br className="hidden md:block" />
-              Regulatory Clarity
+              {tr("Regulatory Clarity")}
             </motion.h1>
 
             <motion.p
@@ -148,9 +149,7 @@ const Insights = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/80 leading-relaxed mb-8 max-w-lg"
             >
-              Technical articles, regulatory issues, field stories and news from
-              TPI's environmental and laboratory specialists across Nigeria and
-              West Africa.
+              {tr("Technical articles, regulatory issues, field stories and news from TPI's environmental and laboratory specialists across Nigeria and West Africa.")}
             </motion.p>
 
             <motion.div
@@ -162,7 +161,7 @@ const Insights = () => {
                 href="#insights-grid"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/30"
               >
-                Explore Insights <ArrowRight className="w-4 h-4" />
+                {tr("Explore Insights")} <ArrowRight className="w-4 h-4" />
               </a>
             </motion.div>
           </div>
@@ -178,18 +177,18 @@ const Insights = () => {
           {/* Row 1: Type tabs + Search */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 flex-wrap">
-              {TYPE_FILTERS.map((t) => (
+              {TYPE_FILTERS.map((type) => (
                 <button
-                  key={t}
-                  onClick={() => setTypeFilter(t)}
+                  key={type}
+                  onClick={() => setTypeFilter(type)}
                   className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200
                     ${
-                      typeFilter === t
+                      typeFilter === type
                         ? "bg-primary text-white shadow-sm shadow-primary/30"
                         : "bg-white text-foreground border border-border hover:border-primary/40"
                     }`}
                 >
-                  {t}
+                  {tr(type)}
                 </button>
               ))}
               {isLoading && <Loader2 className="w-4 h-4 animate-spin text-primary ml-2" />}
@@ -212,7 +211,7 @@ const Insights = () => {
                     exit={{ width: 0, opacity: 0 }}
                     transition={{ duration: 0.3 }}
                     type="text"
-                    placeholder="Search insights..."
+                    placeholder={tr("Search insights...")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="absolute right-8 bg-white border border-border rounded-full px-3 py-1.5 text-xs outline-none focus:border-primary text-foreground placeholder:text-muted-foreground overflow-hidden"
@@ -230,7 +229,7 @@ const Insights = () => {
                 onClick={() => setActiveCat(null)}
                 className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors flex-shrink-0"
               >
-                Clear
+                {tr("Clear")}
               </button>
             )}
 
@@ -240,7 +239,7 @@ const Insights = () => {
                 <button
                   key={cat}
                   onClick={() => setActiveCat(activeCat === cat ? null : cat)}
-                  title={cat}
+                  title={tr(cat)}
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium
                     transition-all duration-200 max-w-[200px] overflow-hidden flex-shrink-0
                     ${hiddenOnMobile ? "hidden sm:flex" : ""}
@@ -251,7 +250,7 @@ const Insights = () => {
                     }`}
                 >
                   {activeCat === cat && <span className="flex-shrink-0">✓</span>}
-                  <span className="truncate">{cat}</span>
+                  <span className="truncate">{tr(cat)}</span>
                 </button>
               );
             })}
@@ -261,7 +260,7 @@ const Insights = () => {
               onClick={() => setShowMoreMobile((v) => !v)}
               className="sm:hidden flex items-center gap-1 px-3 py-1 text-xs font-semibold text-primary border border-primary/30 rounded-full hover:bg-primary/5 transition-all duration-200 flex-shrink-0"
             >
-              {showMoreMobile ? "Less" : `+${visibleCats.length - 2} more`}
+              {showMoreMobile ? tr("Less") : tr("+{n} more", { n: visibleCats.length - 2 })}
               <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${showMoreMobile ? "rotate-180" : ""}`} />
             </button>
 
@@ -270,7 +269,7 @@ const Insights = () => {
               onClick={() => setShowAllCats((v) => !v)}
               className="hidden sm:flex items-center gap-1 px-3 py-1 text-xs font-semibold text-primary border border-primary/30 rounded-full hover:bg-primary/5 transition-all duration-200 flex-shrink-0"
             >
-              {showAllCats ? "Show Less" : "...See all"}
+              {showAllCats ? tr("Show Less") : tr("...See all")}
               <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${showAllCats ? "rotate-180" : ""}`} />
             </button>
           </div>
@@ -297,14 +296,14 @@ const Insights = () => {
               {/* Featured badge */}
               {featured.featured && (
                 <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-widest">
-                    Featured
+                    {tr("Featured")}
                 </span>
               )}
 
               {/* Content */}
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-primary/80 mb-2 block">
-                  {featured.type} · {featured.category}
+                  {tr(featured.type)} · {tr(featured.category)}
                 </span>
                 <h2 className="text-xl md:text-2xl font-bold text-white leading-snug mb-3 group-hover:text-gold transition-colors duration-300 line-clamp-3">
                   {featured.title}
@@ -313,7 +312,7 @@ const Insights = () => {
                   {featured.excerpt}
                 </p>
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-white/90 group-hover:text-gold transition-colors">
-                  Read more <ArrowRight className="w-4 h-4" />
+                  {tr("Read more")} <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
             </Link>
@@ -322,7 +321,7 @@ const Insights = () => {
           {/* Right: Latest Insights list */}
           <div className="flex flex-col justify-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
-              Latest Insights
+              {tr("Latest Insights")}
             </h2>
             <div className="flex flex-col divide-y divide-border/60">
               {latestFour.map((ins) => (
@@ -336,7 +335,7 @@ const Insights = () => {
                   </h3>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-[10px] font-semibold uppercase tracking-widest text-primary/70">
-                      {ins.type}
+                      {tr(ins.type)}
                     </span>
                     <span className="w-1 h-1 rounded-full bg-border" />
                     <span className="text-[10px] text-muted-foreground">
@@ -344,7 +343,7 @@ const Insights = () => {
                     </span>
                     <span className="w-1 h-1 rounded-full bg-border" />
                     <span className="text-[10px] text-muted-foreground">
-                      {new Date(ins.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                      {new Date(ins.date).toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" })}
                     </span>
                   </div>
                 </Link>
@@ -357,12 +356,12 @@ const Insights = () => {
       {/* ── All Insights Grid ──────────────────────────────────────────────── */}
       <section className="px-4 md:px-10 py-12 bg-white">
         <p className="text-sm text-muted-foreground mb-6">
-          Showing{" "}
+          {tr("Showing")}{" "}
           <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
-          {filtered.length === 1 ? "insight" : "insights"}
+          {filtered.length === 1 ? tr("insight") : tr("insights")}
           {activeCat && (
             <>
-              {" "}in{" "}
+              {" "}{tr("in")}{" "}
               <span className="font-semibold text-primary">{activeCat}</span>
             </>
           )}
@@ -396,15 +395,15 @@ const Insights = () => {
               className="flex flex-col items-center justify-center py-24 text-center"
             >
               <div className="text-5xl mb-4">🔍</div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">No insights found</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{tr("No insights found")}</h3>
               <p className="text-sm text-muted-foreground max-w-xs">
-                Try adjusting your filters or search term.
+                {tr("Try adjusting your filters or search term.")}
               </p>
               <button
                 onClick={() => { setTypeFilter("All"); setActiveCat(null); setSearchTerm(""); }}
                 className="mt-6 px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Reset Filters
+                {tr("Reset Filters")}
               </button>
             </motion.div>
           )}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { JsonLd, faqSchema } from './JsonLd';
+import { tr } from "@/i18n";
 
 interface FAQCategory {
   title: string;
@@ -12,77 +13,77 @@ interface FAQCategory {
 
 const contactFAQData: FAQCategory[] = [
   {
-    title: 'Company and getting started',
+    title: tr("Company and getting started"),
     questions: [
       {
-        question: 'What is Technology Partners International (TPI)?',
+        question: tr("What is Technology Partners International (TPI)?"),
         answer:
-          'Technology Partners International (TPI) is a premier environmental consultancy, technical engineering firm, and accredited analytical laboratory headquartered in Nigeria. With over 30 years of experience, we deliver end-to-end sustainable solutions for oil & gas, infrastructure, power, manufacturing, and mining projects across West Africa.',
+          tr("Technology Partners International (TPI) is a premier environmental consultancy, technical engineering firm, and accredited analytical laboratory headquartered in Nigeria. With over 30 years of experience, we deliver end-to-end sustainable solutions for oil & gas, infrastructure, power, manufacturing, and mining projects across West Africa."),
       },
       {
-        question: 'Who are TPI\'s environmental services designed for?',
+        question: tr("Who are TPI's environmental services designed for?"),
         answer:
-          'Environmental managers, HSE directors, compliance officers, facility and field teams, engineering consultants, and operations leaders in energy, mining, maritime, water utilities, and industrial manufacturing. Our services are built for enterprise operators proactively managing their environmental footprint and maintaining rigorous statutory compliance.',
+          tr("Environmental managers, HSE directors, compliance officers, facility and field teams, engineering consultants, and operations leaders in energy, mining, maritime, water utilities, and industrial manufacturing. Our services are built for enterprise operators proactively managing their environmental footprint and maintaining rigorous statutory compliance."),
       },
       {
-        question: 'Which regulatory frameworks and standards does TPI support?',
+        question: tr("Which regulatory frameworks and standards does TPI support?"),
         answer:
-          'TPI is Nigeria-first: statutory frameworks including the EIA Act (Cap E12), NESREA regulations, NUPRC guidelines, and the NOSDRA Act are systematically embedded into our operations and reporting. Our compliance methodologies are citation-backed and verifiable. For projects involving international finance, we fully support IFC Performance Standards, Equator Principles, and the World Bank Environmental and Social Framework (ESF).',
+          tr("TPI is Nigeria-first: statutory frameworks including the EIA Act (Cap E12), NESREA regulations, NUPRC guidelines, and the NOSDRA Act are systematically embedded into our operations and reporting. Our compliance methodologies are citation-backed and verifiable. For projects involving international finance, we fully support IFC Performance Standards, Equator Principles, and the World Bank Environmental and Social Framework (ESF)."),
       },
       {
-        question: 'How do I get started with a project or consultation?',
+        question: tr("How do I get started with a project or consultation?"),
         answer:
-          'Request an initial scope evaluation or technical consultation through our enquiry form above. Because every operation is unique, onboarding is guided: a technical specialist from our consultancy, compliance, or analytical lab division will help review your operational brief, outline statutory requirements, and establish a clear implementation timeline.',
+          tr("Request an initial scope evaluation or technical consultation through our enquiry form above. Because every operation is unique, onboarding is guided: a technical specialist from our consultancy, compliance, or analytical lab division will help review your operational brief, outline statutory requirements, and establish a clear implementation timeline."),
       },
       {
-        question: 'Is TPI ISO certified across its service divisions?',
+        question: tr("Is TPI ISO certified across its service divisions?"),
         answer:
-          'Yes. TPI operates under internationally certified quality and environmental frameworks, holding ISO 14001:2015 for Environmental Management Systems, ISO 9001:2015 for Quality Management, ISO 45001:2018 for Occupational Health & Safety, and ISO/IEC 17025:2017 accreditation for laboratory testing and calibration.',
+          tr("Yes. TPI operates under internationally certified quality and environmental frameworks, holding ISO 14001:2015 for Environmental Management Systems, ISO 9001:2015 for Quality Management, ISO 45001:2018 for Occupational Health & Safety, and ISO/IEC 17025:2017 accreditation for laboratory testing and calibration."),
       },
     ],
   },
   {
-    title: 'Consultancy and regulatory compliance',
+    title: tr("Consultancy and regulatory compliance"),
     questions: [
       {
-        question: 'What is an Environmental Impact Assessment (EIA) and how long does it take?',
+        question: tr("What is an Environmental Impact Assessment (EIA) and how long does it take?"),
         answer:
-          'An EIA is an exhaustive evaluation of the potential environmental, socio-economic, and health impacts of a proposed development prior to execution. In Nigeria, completion typically ranges from 3 to 12 months depending on project scale and regulatory milestones. Leveraging our deep technical rigor and regulator familiarity, TPI maintains a 98% first-time permit approval success rate.',
+          tr("An EIA is an exhaustive evaluation of the potential environmental, socio-economic, and health impacts of a proposed development prior to execution. In Nigeria, completion typically ranges from 3 to 12 months depending on project scale and regulatory milestones. Leveraging our deep technical rigor and regulator familiarity, TPI maintains a 98% first-time permit approval success rate."),
       },
       {
-        question: 'Why do I need routine environmental compliance monitoring?',
+        question: tr("Why do I need routine environmental compliance monitoring?"),
         answer:
-          'Environmental Compliance Monitoring (ECM) ensures that operational discharges and ambient environmental conditions consistently remain within legal permissible limits for air, surface water, groundwater, and soil. Verifiable routine monitoring protects adjacent communities, prevents regulatory fines or shutdowns, and secures your social and legal license to operate.',
+          tr("Environmental Compliance Monitoring (ECM) ensures that operational discharges and ambient environmental conditions consistently remain within legal permissible limits for air, surface water, groundwater, and soil. Verifiable routine monitoring protects adjacent communities, prevents regulatory fines or shutdowns, and secures your social and legal license to operate."),
       },
       {
-        question: 'Can TPI assist if my facility has identified compliance gaps or audit findings?',
+        question: tr("Can TPI assist if my facility has identified compliance gaps or audit findings?"),
         answer:
-          'Absolutely. We conduct comprehensive diagnostic audits and gap analyses to assess organizational exposure. Our multidisciplinary engineers and environmental planners then formulate clear corrective action plans, implement necessary technical remediation, and liaise directly with regulatory authorities like NESREA or NUPRC to restore full operational compliance.',
+          tr("Absolutely. We conduct comprehensive diagnostic audits and gap analyses to assess organizational exposure. Our multidisciplinary engineers and environmental planners then formulate clear corrective action plans, implement necessary technical remediation, and liaise directly with regulatory authorities like NESREA or NUPRC to restore full operational compliance."),
       },
       {
-        question: 'Does TPI deploy continuous real-time environmental monitoring systems?',
+        question: tr("Does TPI deploy continuous real-time environmental monitoring systems?"),
         answer:
-          'Yes. We engineer and deploy advanced automated Air Quality Monitoring Systems (AQMS) and Continuous Emission Monitoring Systems (CEMS) powered by telemetry and IoT sensors. These solutions provide real-time data streams for critical operational oversight and early exceedance detection.',
+          tr("Yes. We engineer and deploy advanced automated Air Quality Monitoring Systems (AQMS) and Continuous Emission Monitoring Systems (CEMS) powered by telemetry and IoT sensors. These solutions provide real-time data streams for critical operational oversight and early exceedance detection."),
       },
     ],
   },
   {
-    title: 'Laboratory analysis and technical operations',
+    title: tr("Laboratory analysis and technical operations"),
     questions: [
       {
-        question: 'What environmental matrices and samples does TPI\'s laboratory analyze?',
+        question: tr("What environmental matrices and samples does TPI's laboratory analyze?"),
         answer:
-          'Our ISO/IEC 17025 accredited laboratory facility analyzes potable and non-potable water, soil and sediment, atmospheric air, crude oil, refined petroleum products, industrial effluents, hazardous sludges, and biological tissue (plankton, benthic fauna). We execute high-precision physicochemical, heavy metal, nutrient, organic compound, and ecotoxicity testing.',
+          tr("Our ISO/IEC 17025 accredited laboratory facility analyzes potable and non-potable water, soil and sediment, atmospheric air, crude oil, refined petroleum products, industrial effluents, hazardous sludges, and biological tissue (plankton, benthic fauna). We execute high-precision physicochemical, heavy metal, nutrient, organic compound, and ecotoxicity testing."),
       },
       {
-        question: 'Does TPI provide mobile field laboratories for remote project locations?',
+        question: tr("Does TPI provide mobile field laboratories for remote project locations?"),
         answer:
-          'Yes. We deploy ruggedized, fully equipped mobile laboratory units directly to remote onshore mining sites, riverine environments, and offshore exploration platforms across West Africa. These specialized units offer rapid field testing—providing verified preliminary analytical data within hours for mission-critical decision-making.',
+          tr("Yes. We deploy ruggedized, fully equipped mobile laboratory units directly to remote onshore mining sites, riverine environments, and offshore exploration platforms across West Africa. These specialized units offer rapid field testing—providing verified preliminary analytical data within hours for mission-critical decision-making."),
       },
       {
-        question: 'How does TPI manage hazardous waste and thermal desorption operations?',
+        question: tr("How does TPI manage hazardous waste and thermal desorption operations?"),
         answer:
-          'TPI designs, builds, and manages industrial-scale Thermal Desorption Units (TDU) and high-temperature incineration systems. We treat hydrocarbon-contaminated soils, oil-based drill cuttings, chemical waste, and biomedical sludge, utilizing strict secondary emission controls to guarantee environmental safety and compliance.',
+          tr("TPI designs, builds, and manages industrial-scale Thermal Desorption Units (TDU) and high-temperature incineration systems. We treat hydrocarbon-contaminated soils, oil-based drill cuttings, chemical waste, and biomedical sludge, utilizing strict secondary emission controls to guarantee environmental safety and compliance."),
       },
     ],
   },
@@ -107,13 +108,13 @@ const ContactFAQSection = () => {
         {/* Header Section */}
         <div className="mb-16 md:mb-20">
           <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary block mb-3">
-            Frequently Asked
+            {tr("Frequently Asked")}
           </span>
           <h2 className="text-3xl font-extrabold text-foreground tracking-tight mb-6 leading-[1.1]">
-            Questions, answered plainly.
+            {tr("Questions, answered plainly.")}
           </h2>
           <p className="text-base md:text-lg text-foreground leading-relaxed font-normal">
-            What Technology Partners International is, how regulatory compliance flows, how testing samples are managed, and what happens when you start. If your question is not here, ask us directly.
+            {tr("What Technology Partners International is, how regulatory compliance flows, how testing samples are managed, and what happens when you start. If your question is not here, ask us directly.")}
           </p>
         </div>
 

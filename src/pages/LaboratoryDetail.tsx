@@ -11,6 +11,7 @@ import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
 import FAQSection from "@/seo/FAQSection";
 import { laboratoryFAQs } from "@/seo/faqData";
+import { tr } from "@/i18n";
 
 const service = services.find(s => s.slug === "laboratory");
 
@@ -27,20 +28,20 @@ const LaboratoryDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
-          { label: 'Laboratory Services', path: '/what-we-do/laboratory' },
+          { label: tr("What We Do"), path: '/what-we-do' },
+          { label: tr("Laboratory Services"), path: '/what-we-do/laboratory' },
         ]}
       />
       <JsonLd
         data={serviceSchema(
-          'Environmental Laboratory Services',
+          tr("Environmental Laboratory Services"),
           seo.description,
           `${SITE_URL}/what-we-do/laboratory`
         )}
       />
 
       <ServiceHero 
-        title={service?.title || "Laboratory"}
+        title={service?.title || tr("Laboratory")}
         description={service?.shortDesc || ""}
         image={"/assets/20180627_092149-scaled.jpg"}
       />
@@ -54,10 +55,10 @@ const LaboratoryDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">Precise Analysis</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">World-class laboratory services for high-stakes projects.</h2>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">{tr("Precise Analysis")}</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">{tr("World-class laboratory services for high-stakes projects.")}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Our ISO 17025 accredited facilities provide comprehensive analytical support, ensuring your samples are handled with the highest level of scientific rigor and regulatory compliance.
+                {tr("Our ISO 17025 accredited facilities provide comprehensive analytical support, ensuring your samples are handled with the highest level of scientific rigor and regulatory compliance.")}
               </p>
             </motion.div>
           </div>
@@ -76,8 +77,8 @@ const LaboratoryDetail = () => {
 
       {/* FAQ Section */}
       <FAQSection
-        title="Laboratory Services FAQ"
-        subtitle="Common questions about our ISO-accredited environmental testing laboratory."
+        title={tr("Laboratory Services FAQ")}
+        subtitle={tr("Common questions about our ISO-accredited environmental testing laboratory.")}
         faqs={laboratoryFAQs}
       />
 

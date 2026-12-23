@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { JsonLd, breadcrumbSchema } from './JsonLd';
 import { SITE_URL } from './seo.config';
+import { tr } from "@/i18n";
 
 export interface BreadcrumbItem {
   label: string;
@@ -21,7 +22,7 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
 
   // Build full breadcrumb list with Home prepended
   const crumbs: BreadcrumbItem[] = [
-    { label: 'Home', path: '/' },
+    { label: tr("Home"), path: '/' },
     ...items,
   ];
 
@@ -34,7 +35,7 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
     <>
       <JsonLd data={breadcrumbSchema(schemaItems)} />
       <nav
-        aria-label="Breadcrumb"
+        aria-label={tr("Breadcrumb")}
         className="px-4 md:px-10 py-3 bg-mist/50 border-b border-border/30"
       >
         <ol className="flex items-center flex-wrap gap-1 text-xs text-muted-foreground max-w-7xl mx-auto">

@@ -12,6 +12,7 @@ import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
 import FAQSection from "@/seo/FAQSection";
 import { environmentFAQs, complianceFAQs } from "@/seo/faqData";
+import { tr } from "@/i18n";
 
 const service = services.find(s => s.slug === "environment");
 
@@ -28,21 +29,21 @@ const EnvironmentDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
-          { label: 'Environment', path: '/what-we-do/environment' },
+          { label: tr("What We Do"), path: '/what-we-do' },
+          { label: tr("Environment"), path: '/what-we-do/environment' },
         ]}
       />
       <JsonLd
         data={serviceSchema(
-          'Environmental Consultancy Services',
+          tr("Environmental Consultancy Services"),
           seo.description,
           `${SITE_URL}/what-we-do/environment`
         )}
       />
 
       <ServiceHero 
-        title={service?.title || "Environment"}
-        description={service?.shortDesc || "Environmental excellence through science and innovation."}
+        title={service?.title || tr("Environment")}
+        description={service?.shortDesc || tr("Environmental excellence through science and innovation.")}
         image={"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1200"}
       />
 
@@ -58,19 +59,19 @@ const EnvironmentDetail = () => {
               transition={{ duration: 0.8 }}
             >
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">
-                Excellence in Standards
+                {tr("Excellence in Standards")}
               </span>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 leading-tight">
-                Compliance you <br /> can count on.
+                {tr("Compliance you")} <br /> {tr("can count on.")}
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl">
-                We bridge the gap between complex regulatory requirements and operational efficiency. Our team ensures your projects meet the highest standards of environmental and social governance.
+                {tr("We bridge the gap between complex regulatory requirements and operational efficiency. Our team ensures your projects meet the highest standards of environmental and social governance.")}
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { icon: Shield, title: "IFC Standards", desc: "Rigorous alignment with World Bank & IFC performance standards." },
-                  { icon: Award, title: "ISO Certified", desc: "Operating under ISO 14001:2015 environmental management systems." }
+                  { icon: Shield, title: tr("IFC Standards"), desc: tr("Rigorous alignment with World Bank & IFC performance standards.") },
+                  { icon: Award, title: tr("ISO Certified"), desc: tr("Operating under ISO 14001:2015 environmental management systems.") }
                 ].map((item, i) => (
                   <div key={i} className="flex flex-col gap-3 p-6 bg-white rounded-2xl shadow-sm border border-border/50">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -92,12 +93,12 @@ const EnvironmentDetail = () => {
             >
               <div className="bg-white rounded-[1rem] p-10 md:p-14 text-black relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
-                <h3 className="text-2xl font-bold mb-10 border-b border-black/10 pb-6">Key Performance Metrics</h3>
+                <h3 className="text-2xl font-bold mb-10 border-b border-black/10 pb-6">{tr("Key Performance Metrics")}</h3>
                 <div className="space-y-8">
                   {[
-                    { label: "Permit Approval Success", value: "98%" },
-                    { label: "Regulatory Compliance Rate", value: "100%" },
-                    { label: "Environmental Risk Mitigation", value: "High" }
+                    { label: tr("Permit Approval Success"), value: "98%" },
+                    { label: tr("Regulatory Compliance Rate"), value: "100%" },
+                    { label: tr("Environmental Risk Mitigation"), value: tr("High") }
                   ].map((stat, i) => (
                     <div key={i} className="flex justify-between items-end border-b border-black/10 pb-4">
                       <span className="text-black/60 text-sm font-medium uppercase tracking-wider">{stat.label}</span>
@@ -110,8 +111,8 @@ const EnvironmentDetail = () => {
                     <Zap className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-sm">Rapid Turnaround</h5>
-                    <p className="text-xs text-black/50">Permitting process reduced by up to 30%</p>
+                    <h5 className="font-bold text-sm">{tr("Rapid Turnaround")}</h5>
+                    <p className="text-xs text-black/50">{tr("Permitting process reduced by up to 30%")}</p>
                   </div>
                 </div>
               </div>
@@ -132,8 +133,8 @@ const EnvironmentDetail = () => {
 
       {/* FAQ Section */}
       <FAQSection
-        title="Environmental Compliance FAQ"
-        subtitle="Common questions about environmental compliance and regulatory requirements in Nigeria."
+        title={tr("Environmental Compliance FAQ")}
+        subtitle={tr("Common questions about environmental compliance and regulatory requirements in Nigeria.")}
         faqs={complianceFAQs}
       />
 

@@ -1,5 +1,6 @@
 import { LucideIcon, Leaf, FlaskConical, Trash2, Wrench, Monitor, GraduationCap, TreePine, ShieldCheck, Microscope, CloudSun, Users, Wind, Droplets, Mountain, Map, Beaker, Truck, Bug, Fuel, Fingerprint, PenTool, ShoppingCart, Shield, Cable, ClipboardList, Monitor as MonitorIcon, ShieldCheck as ShieldCheckIcon, Database, Wifi, GraduationCap as GradIcon, Leaf as LeafIcon, FlaskConical as FlaskIcon, Settings } from "lucide-react";
 import { marineService } from "./marineServices";
+import { localize } from "../i18n";
 
 export interface SubServiceItem {
   title: string;
@@ -45,7 +46,7 @@ export interface Service {
   subServices: SubService[];
 }
 
-export const services: Service[] = [
+export const services: Service[] = localize([
   {
     id: "environment",
     title: "Environment",
@@ -539,9 +540,9 @@ export const services: Service[] = [
       },
     ]
   },
-];
+]);
 
-export const industries = [
+export const industries = localize([
   { id: "oil-gas", title: "Oil & Gas", desc: "Upstream, midstream, and downstream environmental and engineering services for Africa's petroleum sector." },
   { id: "manufacturing", title: "Manufacturing", desc: "Compliance, waste management, and sustainability solutions for manufacturing operations." },
   { id: "infrastructure", title: "Infrastructure", desc: "Environmental assessments and engineering for roads, bridges, ports, and urban development." },
@@ -549,4 +550,4 @@ export const industries = [
   { id: "mining", title: "Mining", desc: "Mine-site environmental management, closure planning, and remediation services." },
   { id: "power", title: "Power & Energy", desc: "Environmental compliance and engineering for power generation and renewable energy projects." },
   { id: "maritime", title: "Maritime", desc: "Underwater hull and structure inspection, seabed surveys, port environmental assessments and coastal monitoring." },
-];
+]);

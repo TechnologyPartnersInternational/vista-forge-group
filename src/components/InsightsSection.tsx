@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { insights } from "@/data/insights";
 import pointMethaneImg from "@/assets/GeneralPictures/Point Methane Monitoring.jpg";
+import { tr } from "@/i18n";
 
 const InsightsSection = () => {
   // Preferred article for each slot in the layout. If one is missing, the slot
@@ -31,17 +32,17 @@ const InsightsSection = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 lg:mb-16">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-primary mb-3">
-              Our experts are leading the way
+              {tr("Our experts are leading the way")}
             </p>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-              Featured Insights
+              {tr("Featured Insights")}
             </h2>
           </div>
           <Link
             to="/insights"
             className="mt-4 md:mt-0 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-foreground transition-colors"
           >
-            View all insights <ArrowRight className="w-4 h-4" />
+            {tr("View all insights")} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -53,7 +54,7 @@ const InsightsSection = () => {
               <div className="flex flex-col flex-1 w-full h-full">
                 <div className="mb-6 shrink-0">
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4 block">
-                    Article
+                    {tr("Article")}
                   </span>
                   <Link to={`/insights/${items[0].id}`} className="group block">
                     <h3 className="text-3xl lg:text-5xl font-semibold text-foreground leading-tight group-hover:text-primary transition-colors pr-8">
@@ -91,7 +92,7 @@ const InsightsSection = () => {
                   />
                 </Link>
                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3 block">
-                  {items[2].type}
+                  {tr(items[2].type)}
                 </span>
                 <Link to={`/insights/${items[2].id}`} className="group block">
                   <h3 className="text-xl lg:text-2xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
@@ -125,7 +126,7 @@ const InsightsSection = () => {
                   {/* Content */}
                   <div className="relative z-10 flex-1 flex flex-col justify-end pointer-events-none p-6 pt-8">
                     <span className="text-xs font-semibold text-muted-foreground group-hover:text-gold uppercase tracking-widest mb-3 block transition-colors duration-500">
-                      Issue
+                      {tr("Issue")}
                     </span>
                     <h3 className="text-lg lg:text-xl font-semibold text-foreground group-hover:text-white leading-snug transition-colors duration-500">
                       {items[1].title}
@@ -152,7 +153,7 @@ const InsightsSection = () => {
                   {/* Content */}
                   <div className="relative z-10 flex flex-col justify-between h-full pointer-events-none">
                     <span className="text-xs font-semibold text-white/80 group-hover:text-gold uppercase tracking-widest mb-4 block transition-colors duration-500">
-                      News
+                      {tr("News")}
                     </span>
                     <h3 className="text-lg lg:text-xl font-semibold text-white leading-snug group-hover:text-gray-100 transition-colors duration-300">
                       {items[3].title}

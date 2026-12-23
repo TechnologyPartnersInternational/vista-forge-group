@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
+import { tr } from "@/i18n";
 
 const FeaturedProjects = () => {
   return (
@@ -14,8 +15,8 @@ const FeaturedProjects = () => {
              viewport={{ once: true }}
              transition={{ duration: 0.6 }}
           >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-primary mb-3">Case Studies</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground">Featured Projects</h2>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-primary mb-3">{tr("Case Studies")}</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">{tr("Featured Projects")}</h2>
           </motion.div>
           <motion.div
              initial={{ opacity: 0, y: 20 }}
@@ -24,7 +25,7 @@ const FeaturedProjects = () => {
              transition={{ duration: 0.6, delay: 0.1 }}
           >
             <Link to="/projects" className="mt-4 md:mt-0 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-foreground transition-colors">
-              View all projects <ArrowRight className="w-4 h-4" />
+              {tr("View all projects")} <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
         </div>
@@ -60,7 +61,7 @@ const FeaturedProjects = () => {
                 {/* Content overlay */}
                 <div className="relative z-10 p-8 md:p-10 flex-1 flex flex-col justify-center pointer-events-none">
                   <div className="text-[10px] font-bold tracking-widest uppercase text-primary group-hover:text-gold transition-colors duration-500 mb-3">
-                    {projects[0].service}
+                    {tr(projects[0].service)}
                   </div>
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground group-hover:text-white transition-colors duration-500 mb-4">
                     {projects[0].title}
@@ -105,7 +106,7 @@ const FeaturedProjects = () => {
                   {/* Content */}
                   <div className="relative z-10 p-6 sm:p-8 flex-1 flex flex-col justify-center pointer-events-none">
                     <div className="text-[10px] font-bold tracking-widest uppercase text-primary group-hover:text-gold transition-colors duration-500 mb-2">
-                      {p.service}
+                      {tr(p.service)}
                     </div>
                     <h3 className="text-xl font-bold text-foreground group-hover:text-white transition-colors duration-500 mb-3">
                       {p.title}

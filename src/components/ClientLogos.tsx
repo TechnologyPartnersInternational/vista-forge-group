@@ -35,6 +35,7 @@ import totalenergies from "@/assets/ClientLogos/totalenergies-logo-2.png";
 import oando from "@/assets/ClientLogos/Oando-2-1024x346.webp";
 import hyprep from "@/assets/ClientLogos/HYPREP.webp";
 import yinka from "@/assets/ClientLogos/yinka-folawiyo.jpg"
+import { tr } from "@/i18n";
 
 const row1 = [
   gacLogo, image1, image10, image2, image3, image4, image7, image8, image9, imageMain, anthan, heir
@@ -48,7 +49,7 @@ const LogoCard = ({ src }: { src: string }) => (
   <div className="w-24 h-12 md:w-32 md:h-16 flex items-center justify-center mx-4 md:mx-6 group transition-all cursor-default">
     <img 
       src={src} 
-      alt="Partner logo" 
+      alt={tr("Partner logo")} 
       className="max-h-full max-w-full object-contain transition-all duration-300 transform group-hover:scale-110"
     />
   </div>
@@ -97,9 +98,9 @@ const ClientLogos = () => {
     <section className="py-10 md:py-18 bg-white overflow-hidden relative z-0">
       <div className="container-narrow px-6 mb-12">
         <p className="text-[16px] font-semibold text-primary uppercase tracking-[0.3em] text-center mb-3">
-          Trusted Partners
+          {tr("Trusted Partners")}
         </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground text-center">Together with Industry Leaders</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground text-center">{tr("Together with Industry Leaders")}</h2>
       </div>
       
       <div className="flex flex-col gap-6 md:gap-8 w-full">

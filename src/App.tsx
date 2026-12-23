@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import { JsonLd, organizationSchema, websiteSchema } from "@/seo/JsonLd";
 import AnalyticsScripts from "@/seo/AnalyticsScripts";
+import { LANG_PREFIX } from "@/i18n";
 
 // ── Lazy-loaded pages (route-based code splitting) ──────────────────────────
 const Index = lazy(() => import("./pages/Index"));
@@ -61,7 +62,7 @@ const App = () => (
 
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter basename={LANG_PREFIX || undefined}>
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Routes>

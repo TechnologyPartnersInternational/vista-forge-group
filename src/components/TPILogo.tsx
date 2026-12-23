@@ -1,4 +1,5 @@
 import logoImg from "@/assets/GeneralPictures/MainLogo.png";
+import { tr } from "@/i18n";
 
 interface TPILogoProps {
   className?: string;
@@ -9,7 +10,7 @@ const TPILogo = ({ className = "h-12 w-auto", variant = "dark" }: TPILogoProps) 
   return (
     <img
       src={logoImg}   
-      alt="TPI Group - Technology Partners International"
+      alt={tr("TPI Group - Technology Partners International")}
       className={`${className} ${variant === "light" ? "brightness-0 invert" : ""}`}
     />
   );

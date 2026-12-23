@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import type { Insight } from "@/data/insights";
+import { LOCALE, tr } from "@/i18n";
 
 // Insight-type colour tokens
 const TYPE_STYLES: Record<string, string> = {
@@ -50,13 +51,13 @@ const InsightCard = ({ insight }: InsightCardProps) => {
           <span
             className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full transition-colors duration-500 ${TYPE_STYLES[insight.type]}`}
           >
-            {insight.type}
+            {tr(insight.type)}
           </span>
         </div>
 
         {/* Category */}
         <span className="text-[10px] font-semibold uppercase tracking-widest text-primary group-hover:text-gold mb-2 block transition-colors duration-500 truncate">
-          {insight.category}
+          {tr(insight.category)}
         </span>
 
         {/* Title */}
@@ -72,10 +73,10 @@ const InsightCard = ({ insight }: InsightCardProps) => {
         {/* Footer */}
         <div className="flex items-center justify-between">
           <span className="text-[10px] text-muted-foreground/70 group-hover:text-white/50 transition-colors duration-500">
-            {new Date(insight.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {insight.readTime}
+            {new Date(insight.date).toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" })} · {insight.readTime}
           </span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:text-white transition-colors duration-500">
-            Read <ArrowRight className="w-3 h-3" />
+            {tr("Read")} <ArrowRight className="w-3 h-3" />
           </span>
         </div>
       </div>

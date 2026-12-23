@@ -5,6 +5,7 @@ import Layout from "@/components/layout/Layout";
 import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
+import { LOCALE, tr } from "@/i18n";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 interface CertificateData {
@@ -57,7 +58,7 @@ const Verify = () => {
       const data = await lookupCertificate(certInput);
       setResult(data);
     } catch {
-      setError("Unable to reach the verification server. Please try again later.");
+      setError(tr("Unable to reach the verification server. Please try again later."));
       setResult(undefined);
     } finally {
       setLoading(false);
@@ -73,7 +74,7 @@ const Verify = () => {
         canonicalPath={PAGE_SEO.verify.canonicalPath}
       />
       <Breadcrumbs
-        items={[{ label: "Certificate Verification", path: "/verify" }]}
+        items={[{ label: tr("Certificate Verification"), path: "/verify" }]}
       />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
@@ -106,7 +107,7 @@ const Verify = () => {
               className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/80 text-[11px] font-semibold tracking-[0.16em] uppercase backdrop-blur-sm font-mono"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Verification Portal
+              {tr("Verification Portal")}
             </motion.span>
 
             {/* Heading */}
@@ -116,7 +117,7 @@ const Verify = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              Certificate Verification
+              {tr("Certificate Verification")}
             </motion.h1>
 
             {/* Subtitle */}
@@ -126,9 +127,7 @@ const Verify = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/70 leading-relaxed max-w-lg mb-8"
             >
-              Instantly verify the authenticity of any certificate issued by
-              Technology Partners International. Enter the unique certificate ID
-              below.
+              {tr("Instantly verify the authenticity of any certificate issued by Technology Partners International. Enter the unique certificate ID below.")}
             </motion.p>
 
             {/* Certificate type badges */}
@@ -164,7 +163,7 @@ const Verify = () => {
             {/* Console header */}
             <div className="flex items-center justify-between mb-4">
               <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-muted-foreground font-bold">
-                Lookup
+                {tr("Lookup")}
               </span>
               <div className="flex gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-border" />
@@ -193,13 +192,13 @@ const Verify = () => {
                 ) : (
                   <Search className="w-4 h-4" />
                 )}
-                {loading ? "Verifying…" : "Verify"}
+                {loading ? tr("Verifying…") : tr("Verify")}
               </button>
             </form>
 
             {/* Hint */}
             <p className="font-mono text-[11px] text-muted-foreground mt-3 ml-0.5">
-              Format: TPI-TRN-YYYY-XXXX (printed on your certificate)
+              {tr("Format: TPI-TRN-YYYY-XXXX (printed on your certificate)")}
             </p>
           </motion.div>
 
@@ -217,7 +216,7 @@ const Verify = () => {
                 >
                   <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
                   <p className="font-mono text-xs text-muted-foreground tracking-wide uppercase">
-                    Querying records…
+                    {tr("Querying records…")}
                   </p>
                 </motion.div>
               )}
@@ -237,7 +236,7 @@ const Verify = () => {
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-base md:text-lg font-bold text-amber-700 mb-1.5">
-                        Connection Error
+                        {tr("Connection Error")}
                       </h2>
                       <p className="text-[13px] text-amber-800/70 leading-relaxed">
                         {error}
@@ -283,12 +282,12 @@ const Verify = () => {
 // ── Spec Sheet (Found result) ────────────────────────────────────────────────
 function SpecSheet({ cert }: { cert: CertificateData }) {
   const fields: { label: string; value: string }[] = [
-    { label: "Participant", value: cert.name },
-    { label: "Role", value: cert.role },
-    { label: "Training Program", value: cert.training },
-    { label: "Location", value: cert.location },
-    { label: "Duration", value: cert.duration },
-    { label: "Dates", value: cert.dates },
+    { label: tr("Participant"), value: cert.name },
+    { label: tr("Role"), value: cert.role },
+    { label: tr("Training Program"), value: cert.training },
+    { label: tr("Location"), value: cert.location },
+    { label: tr("Duration"), value: cert.duration },
+    { label: tr("Dates"), value: cert.dates },
   ];
 
   return (
@@ -306,12 +305,12 @@ function SpecSheet({ cert }: { cert: CertificateData }) {
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full shrink-0 bg-green-500 shadow-[0_0_0_3px_rgba(34,197,94,0.18)]" />
             <span className="font-mono text-[11px] tracking-[0.1em] uppercase font-bold text-primary">
-              Verified — Authentic
+              {tr("Verified — Authentic")}
             </span>
           </div>
           {/* Ref */}
           <span className="font-mono text-[11px] text-muted-foreground">
-            Ref: {cert.certNumber}
+            {tr("Ref:")} {cert.certNumber}
           </span>
         </div>
 
@@ -360,8 +359,7 @@ function SpecSheet({ cert }: { cert: CertificateData }) {
 
       {/* Footer */}
       <div className="px-5 md:px-6 py-3.5 border-t border-dashed border-border font-mono text-[11px] text-muted-foreground">
-        Verified at {new Date().toLocaleString("en-GB")} — TPI Verification
-        System v2.1
+        {tr("Verified at")} {new Date().toLocaleString(LOCALE)} {tr("— TPI Verification System v2.1")}
       </div>
     </div>
   );
@@ -402,15 +400,14 @@ function NotFoundCard({ queriedId }: { queriedId: string }) {
 
       <div className="min-w-0">
         <h2 className="text-base md:text-lg font-bold text-red-600 mb-1.5">
-          Certificate Not Found
+          {tr("Certificate Not Found")}
         </h2>
         <p className="text-[13px] text-red-800/70 leading-relaxed">
-          No record matches{" "}
+          {tr("No record matches")}{" "}
           <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-red-200 text-xs">
             {queriedId}
           </code>
-          . Please double-check the certificate ID and try again. If this issue
-          persists, contact us at{" "}
+          {tr(". Please double-check the certificate ID and try again. If this issue persists, contact us at")}{" "}
           <a
             href="mailto:info@tpinigeria.com"
             className="text-red-600 underline underline-offset-2 hover:text-red-700"

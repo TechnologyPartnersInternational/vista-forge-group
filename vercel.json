@@ -131,6 +131,195 @@
       "source": "/what-we-do/laboratory/production-chemistry-petroleum-product-testing-crude-oil-assays",
       "destination": "/what-we-do/laboratory/production-chemistry",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/fr",
+      "permanent": false
+    },
+    {
+      "source": "/:page(what-we-do|projects|insights|company|contact|gallery|privacy-policy|verify)",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/fr/:page",
+      "permanent": false
+    },
+    {
+      "source": "/:page(what-we-do|projects|insights|company|contact|gallery|privacy-policy|verify)/:rest+",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/fr/:page/:rest+",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(FR|MC|SN|CI|GN|ML|BF|NE|TG|BJ|GA|CG|CD|CF|TD|DJ|KM|MG|BI|MA|DZ|TN|MR|RE|GP|MQ|GF|YT|NC|PF|PM|WF|BL|MF|HT)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "destination": "/fr",
+      "permanent": false
+    },
+    {
+      "source": "/:page(what-we-do|projects|insights|company|contact|gallery|privacy-policy|verify)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(FR|MC|SN|CI|GN|ML|BF|NE|TG|BJ|GA|CG|CD|CF|TD|DJ|KM|MG|BI|MA|DZ|TN|MR|RE|GP|MQ|GF|YT|NC|PF|PM|WF|BL|MF|HT)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "destination": "/fr/:page",
+      "permanent": false
+    },
+    {
+      "source": "/:page(what-we-do|projects|insights|company|contact|gallery|privacy-policy|verify)/:rest+",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(FR|MC|SN|CI|GN|ML|BF|NE|TG|BJ|GA|CG|CD|CF|TD|DJ|KM|MG|BI|MA|DZ|TN|MR|RE|GP|MQ|GF|YT|NC|PF|PM|WF|BL|MF|HT)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "destination": "/fr/:page/:rest+",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(BE|CH|LU|CA|CM|RW|MU|SC|LB|VU)"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "fr.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "destination": "/fr",
+      "permanent": false
+    },
+    {
+      "source": "/:page(what-we-do|projects|insights|company|contact|gallery|privacy-policy|verify)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(BE|CH|LU|CA|CM|RW|MU|SC|LB|VU)"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "fr.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "destination": "/fr/:page",
+      "permanent": false
+    },
+    {
+      "source": "/:page(what-we-do|projects|insights|company|contact|gallery|privacy-policy|verify)/:rest+",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(BE|CH|LU|CA|CM|RW|MU|SC|LB|VU)"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "fr.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "tpi_lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "destination": "/fr/:page/:rest+",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -193,6 +382,54 @@
     {
       "source": "/admin/:section",
       "destination": "/app-shell"
+    },
+    {
+      "source": "/fr/what-we-do",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/what-we-do/:service",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/what-we-do/:service/:subService",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/projects",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/projects/:id",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/insights",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/insights/:id",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/company",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/contact",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/privacy-policy",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/gallery",
+      "destination": "/fr-shell"
+    },
+    {
+      "source": "/fr/verify",
+      "destination": "/fr-shell"
     }
   ],
   "headers": [

@@ -1,8 +1,9 @@
 import type { FAQItem } from './FAQSection';
+import { localize } from "../i18n";
 
 // ─── Environmental Consultancy FAQs ──────────────────────────────────────────
 
-export const environmentFAQs: FAQItem[] = [
+export const environmentFAQs: FAQItem[] = localize([
   {
     question: 'What is an Environmental Impact Assessment (EIA)?',
     answer:
@@ -28,11 +29,11 @@ export const environmentFAQs: FAQItem[] = [
     answer:
       'The timeline for an EIA in Nigeria typically ranges from 3 to 12 months, depending on the complexity of the project, the sector involved, and the regulatory agency review process. TPI leverages its extensive regulatory relationships and technical expertise to accelerate permit turnaround times, achieving a 98% permit approval success rate.',
   },
-];
+]);
 
 // ─── Waste Management FAQs ───────────────────────────────────────────────────
 
-export const wasteManagementFAQs: FAQItem[] = [
+export const wasteManagementFAQs: FAQItem[] = localize([
   {
     question: 'What types of waste does TPI manage?',
     answer:
@@ -58,11 +59,11 @@ export const wasteManagementFAQs: FAQItem[] = [
     answer:
       'TPI provides waste management services to the oil & gas sector, manufacturing, mining, power generation, healthcare, government agencies, and maritime industries across Nigeria and West Africa.',
   },
-];
+]);
 
 // ─── Environmental Monitoring FAQs ───────────────────────────────────────────
 
-export const monitoringFAQs: FAQItem[] = [
+export const monitoringFAQs: FAQItem[] = localize([
   {
     question: 'What parameters does TPI monitor in environmental compliance?',
     answer:
@@ -88,11 +89,11 @@ export const monitoringFAQs: FAQItem[] = [
     answer:
       'Yes. TPI has extensive experience conducting environmental monitoring in remote and challenging environments across Nigeria, including offshore platforms, deep-water operations, riverine areas, and remote mining sites. We deploy mobile laboratories and field teams equipped for extended field campaigns.',
   },
-];
+]);
 
 // ─── Laboratory FAQs ─────────────────────────────────────────────────────────
 
-export const laboratoryFAQs: FAQItem[] = [
+export const laboratoryFAQs: FAQItem[] = localize([
   {
     question: 'Is TPI\'s laboratory ISO accredited?',
     answer:
@@ -118,11 +119,11 @@ export const laboratoryFAQs: FAQItem[] = [
     answer:
       'Yes. TPI provides advanced geochemical fingerprinting services for crude oil, including biomarker analysis (hopanes, steranes), isotope ratio determination, saturated hydrocarbon distribution studies, and asphaltene assessment. This is essential for spill source identification and attribution in the oil & gas sector.',
   },
-];
+]);
 
 // ─── Training FAQs ───────────────────────────────────────────────────────────
 
-export const trainingFAQs: FAQItem[] = [
+export const trainingFAQs: FAQItem[] = localize([
   {
     question: 'What training programs does TPI offer?',
     answer:
@@ -148,11 +149,11 @@ export const trainingFAQs: FAQItem[] = [
     answer:
       'Our ESG training is designed for sustainability officers, environmental managers, HSE professionals, compliance teams, executives, and technical staff who need to understand and implement Environmental, Social, and Governance frameworks within their organisations.',
   },
-];
+]);
 
 // ─── Environmental Compliance FAQs ───────────────────────────────────────────
 
-export const complianceFAQs: FAQItem[] = [
+export const complianceFAQs: FAQItem[] = localize([
   {
     question: 'What environmental regulations apply to businesses in Nigeria?',
     answer:
@@ -178,11 +179,11 @@ export const complianceFAQs: FAQItem[] = [
     answer:
       'Yes. TPI has extensive experience aligning projects with IFC Performance Standards, World Bank Environmental and Social Framework (ESF), and Equator Principles. We help clients prepare Environmental and Social Impact Assessments (ESIA), Environmental and Social Management Plans (ESMP), and Resettlement Action Plans (RAP) that meet international financing requirements.',
   },
-];
+]);
 
 // ─── Underwater Inspection & Survey FAQs ─────────────────────────────────────
 
-export const marineFAQs: FAQItem[] = [
+export const marineFAQs: FAQItem[] = localize([
   {
     question: 'What underwater inspection and survey services does TPI offer?',
     answer:
@@ -203,4 +204,4 @@ export const marineFAQs: FAQItem[] = [
     answer:
       'The asset or survey area, its location and water depth, and what you need to find out. Drawings, nominal thicknesses or survey datum, earlier findings and your mobilisation window help us propose the right method and deliverables.',
   },
-];
+]);

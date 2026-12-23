@@ -3,6 +3,7 @@ import Layout from "@/components/layout/Layout";
 import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
+import { tr } from "@/i18n";
 
 const PrivacyPolicy = () => {
   return (
@@ -14,7 +15,7 @@ const PrivacyPolicy = () => {
         canonicalPath={PAGE_SEO.privacyPolicy.canonicalPath}
         noindex={true}
       />
-      <Breadcrumbs items={[{ label: 'Privacy Policy', path: '/privacy-policy' }]} />
+      <Breadcrumbs items={[{ label: tr("Privacy Policy"), path: '/privacy-policy' }]} />
       {/* ── Hero ───────────────────────────────────────────────────────────── */}
       <section className="px-4 md:px-10 pt-8 pb-6 bg-mist">
         <motion.div
@@ -35,7 +36,7 @@ const PrivacyPolicy = () => {
               className="inline-flex items-center gap-1.5 self-start mb-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Legal
+              {tr("Legal")}
             </motion.span>
 
             <motion.h1
@@ -44,7 +45,7 @@ const PrivacyPolicy = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              Privacy Policy
+              {tr("Privacy Policy")}
             </motion.h1>
 
             <motion.p
@@ -53,7 +54,7 @@ const PrivacyPolicy = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg"
             >
-              Learn how Technology Partners International protects and manages your personal information.
+              {tr("Learn how Technology Partners International protects and manages your personal information.")}
             </motion.p>
           </div>
         </motion.div>
@@ -69,72 +70,72 @@ const PrivacyPolicy = () => {
             className="prose prose-slate max-w-none space-y-12 text-sm md:text-base text-muted-foreground leading-relaxed"
           >
             <p className="text-lg md:text-xl font-medium text-foreground leading-relaxed">
-              At TPI, we take your privacy seriously. As an environmental consultancy, we collect, use, and share personal information in order to provide our services to our clients and to comply with legal and regulatory requirements.
+              {tr("At TPI, we take your privacy seriously. As an environmental consultancy, we collect, use, and share personal information in order to provide our services to our clients and to comply with legal and regulatory requirements.")}
             </p>
 
             <div className="h-px bg-border w-24" />
 
             {/* Collection of Personal Information */}
             <div className="space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Collection of Personal Information</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Collection of Personal Information")}</h2>
               <p>
-                We may collect personal information, such as your name, contact information, and company information, when you request a quote, schedule a consultation, or engage in our services. We may also collect personal information from public sources, such as government agencies and industry-specific databases.
+                {tr("We may collect personal information, such as your name, contact information, and company information, when you request a quote, schedule a consultation, or engage in our services. We may also collect personal information from public sources, such as government agencies and industry-specific databases.")}
               </p>
             </div>
 
             {/* Use of Personal Information */}
             <div className="space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Use of Personal Information</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Use of Personal Information")}</h2>
               <p>
-                We use personal information to provide our services, including conducting assessments, providing advice and recommendations, and reporting on our findings. We may also use personal information for billing and collection purposes, and to comply with legal and regulatory requirements.
+                {tr("We use personal information to provide our services, including conducting assessments, providing advice and recommendations, and reporting on our findings. We may also use personal information for billing and collection purposes, and to comply with legal and regulatory requirements.")}
               </p>
             </div>
 
             {/* Sharing of Personal Information */}
             <div className="space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Sharing of Personal Information</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Sharing of Personal Information")}</h2>
               <p>
-                We may share personal information with third parties, such as regulatory agencies, as required by law. We may also share personal information with service providers, such as software providers, who assist us in providing our services. We require that these third parties protect personal information in a manner consistent with this policy and applicable laws.
+                {tr("We may share personal information with third parties, such as regulatory agencies, as required by law. We may also share personal information with service providers, such as software providers, who assist us in providing our services. We require that these third parties protect personal information in a manner consistent with this policy and applicable laws.")}
               </p>
             </div>
 
             {/* Security of Personal Information */}
             <div className="space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Security of Personal Information</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Security of Personal Information")}</h2>
               <p>
-                We take reasonable measures to protect personal information from unauthorized access, use, or disclosure. We also regularly review and update our security measures to ensure that personal information is protected.
+                {tr("We take reasonable measures to protect personal information from unauthorized access, use, or disclosure. We also regularly review and update our security measures to ensure that personal information is protected.")}
               </p>
             </div>
 
             {/* Access to Personal Information */}
             <div className="space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Access to Personal Information</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Access to Personal Information")}</h2>
               <p>
-                You have the right to request access to the personal information that we collect, use, and share. You also have the right to request that we correct any inaccuracies in your personal information.
+                {tr("You have the right to request access to the personal information that we collect, use, and share. You also have the right to request that we correct any inaccuracies in your personal information.")}
               </p>
             </div>
 
             {/* Changes to this Policy */}
             <div className="space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Changes to this Policy</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Changes to this Policy")}</h2>
               <p>
-                We may update this policy from time to time to reflect changes in our practices or applicable laws. We will provide notice of any such changes through our website or by other means.
+                {tr("We may update this policy from time to time to reflect changes in our practices or applicable laws. We will provide notice of any such changes through our website or by other means.")}
               </p>
             </div>
 
             {/* Contact Us */}
             <div className="p-8 rounded-2xl bg-mist border border-border/50 space-y-4">
-              <h2 className="text-xl md:text-2xl font-bold text-foreground">Contact Us</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground">{tr("Contact Us")}</h2>
               <p className="mb-4">
-                If you have any questions or concerns about this policy, please contact us at:
+                {tr("If you have any questions or concerns about this policy, please contact us at:")}
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
-                  <span className="font-semibold text-foreground">Email:</span> 
+                  <span className="font-semibold text-foreground">{tr("Email:")}</span> 
                   <a href="mailto:info@tpinigeria.com" className="hover:text-primary transition-colors">info@tpinigeria.com</a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="font-semibold text-foreground">Phone:</span> 
+                  <span className="font-semibold text-foreground">{tr("Phone:")}</span> 
                   <span>08177668572, 08033030049</span>
                 </li>
               </ul>

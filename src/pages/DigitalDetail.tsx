@@ -9,6 +9,7 @@ import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO, SITE_URL } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
+import { tr } from "@/i18n";
 
 const service = services.find(s => s.slug === "digital-solutions");
 
@@ -25,20 +26,20 @@ const DigitalDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
-          { label: 'Digital Solutions', path: '/what-we-do/digital-solutions' },
+          { label: tr("What We Do"), path: '/what-we-do' },
+          { label: tr("Digital Solutions"), path: '/what-we-do/digital-solutions' },
         ]}
       />
       <JsonLd
         data={serviceSchema(
-          'Digital Solutions & Environmental Data Analytics',
+          tr("Digital Solutions & Environmental Data Analytics"),
           seo.description,
           `${SITE_URL}/what-we-do/digital-solutions`
         )}
       />
 
       <ServiceHero 
-        title={service?.title || "Digital Solutions"}
+        title={service?.title || tr("Digital Solutions")}
         description={service?.shortDesc || ""}
         image={service?.subServices[0]?.image || ""}
       />
@@ -52,10 +53,10 @@ const DigitalDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">Smart Technology</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Harnessing data for a sustainable future.</h2>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">{tr("Smart Technology")}</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">{tr("Harnessing data for a sustainable future.")}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                We empower organizations with IoT-based monitoring, automated compliance reporting, and secure software solutions that transform operational data into actionable intelligence.
+                {tr("We empower organizations with IoT-based monitoring, automated compliance reporting, and secure software solutions that transform operational data into actionable intelligence.")}
               </p>
             </motion.div>
           </div>

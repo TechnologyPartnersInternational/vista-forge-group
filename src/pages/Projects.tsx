@@ -12,6 +12,7 @@ import heroBg from "@/assets/More Pictures/ProjectPic.jpeg";
 import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
+import { tr } from "@/i18n";
 
 // ── Filter constants ───────────────────────────────────────────────────────
 const STATUS_FILTERS = ["All", "Ongoing", "Completed"] as const;
@@ -48,7 +49,7 @@ const Projects = () => {
 
   // Fetch projects from API
   const { data: apiProjects, isLoading } = useQuery({
-    queryKey: ['projects'],
+    queryKey: ["projects"],
     queryFn: api.getProjects,
     retry: 1,
   });
@@ -92,7 +93,7 @@ const Projects = () => {
         keywords={PAGE_SEO.projects.keywords}
         canonicalPath={PAGE_SEO.projects.canonicalPath}
       />
-      <Breadcrumbs items={[{ label: 'Projects', path: '/projects' }]} />
+      <Breadcrumbs items={[{ label: tr("Projects"), path: '/projects' }]} />
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="px-4 md:px-10 pt-8 pb-6 bg-mist">
         <motion.div
@@ -104,7 +105,7 @@ const Projects = () => {
         >
           <img
             src={heroBg}
-            alt="TPI Projects"
+            alt={tr("TPI Projects")}
             className="absolute inset-0 w-full h-full object-cover object-[0_30%]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/10" />
@@ -117,7 +118,7 @@ const Projects = () => {
               className="inline-flex items-center gap-1.5 self-start mb-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              Our Projects
+              {tr("Our Projects")}
             </motion.span>
 
             <motion.h1
@@ -126,9 +127,9 @@ const Projects = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4"
             >
-              We Safeguard Environments,{" "}
+              {tr("We Safeguard Environments,")}{" "}
               <br className="hidden md:block" />
-              Empower Communities
+              {tr("Empower Communities")}
             </motion.h1>
 
             <motion.p
@@ -137,8 +138,7 @@ const Projects = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm md:text-base text-white/80 leading-relaxed mb-8 max-w-lg"
             >
-              From Niger Delta remediation to ISO-accredited laboratory networks,
-              our projects deliver measurable impact across Nigeria and West Africa.
+              {tr("From Niger Delta remediation to ISO-accredited laboratory networks, our projects deliver measurable impact across Nigeria and West Africa.")}
             </motion.p>
 
             <motion.div
@@ -150,7 +150,7 @@ const Projects = () => {
                 href="#projects-grid"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/30"
               >
-                Explore Projects <ArrowRight className="w-4 h-4" />
+                {tr("Explore Projects")} <ArrowRight className="w-4 h-4" />
               </a>
             </motion.div>
           </div>
@@ -177,7 +177,7 @@ const Projects = () => {
                         : "bg-white text-foreground border border-border hover:border-primary/40"
                     }`}
                 >
-                  {s}
+                  {tr(s)}
                 </button>
               ))}
               {isLoading && <Loader2 className="w-4 h-4 animate-spin text-primary ml-2" />}
@@ -200,7 +200,7 @@ const Projects = () => {
                     exit={{ width: 0, opacity: 0 }}
                     transition={{ duration: 0.3 }}
                     type="text"
-                    placeholder="Search projects..."
+                    placeholder={tr("Search projects...")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="absolute right-8 bg-white border border-border rounded-full px-3 py-1.5 text-xs outline-none focus:border-primary text-foreground placeholder:text-muted-foreground overflow-hidden"
@@ -218,7 +218,7 @@ const Projects = () => {
                 onClick={() => setActiveCat(null)}
                 className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors flex-shrink-0"
               >
-                Clear
+                {tr("Clear")}
               </button>
             )}
 
@@ -228,7 +228,7 @@ const Projects = () => {
                 <button
                   key={cat}
                   onClick={() => setActiveCat(activeCat === cat ? null : cat)}
-                  title={cat}
+                  title={tr(cat)}
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium
                     transition-all duration-200 max-w-[200px] overflow-hidden flex-shrink-0
                     ${hiddenOnMobile ? "hidden sm:flex" : ""}
@@ -239,7 +239,7 @@ const Projects = () => {
                     }`}
                 >
                   {activeCat === cat && <span className="flex-shrink-0">✓</span>}
-                  <span className="truncate">{cat}</span>
+                  <span className="truncate">{tr(cat)}</span>
                 </button>
               );
             })}
@@ -249,7 +249,7 @@ const Projects = () => {
               onClick={() => setShowMoreMobile((v) => !v)}
               className="sm:hidden flex items-center gap-1 px-3 py-1 text-xs font-semibold text-primary border border-primary/30 rounded-full hover:bg-primary/5 transition-all duration-200 flex-shrink-0"
             >
-              {showMoreMobile ? "Less" : `+${visibleCats.length - 2} more`}
+              {showMoreMobile ? tr("Less") : tr("+{n} more", { n: visibleCats.length - 2 })}
               <ChevronDown
                 className={`w-3 h-3 transition-transform duration-300 ${showMoreMobile ? "rotate-180" : ""}`}
               />
@@ -260,7 +260,7 @@ const Projects = () => {
               onClick={() => setShowAllCats((v) => !v)}
               className="hidden sm:flex items-center gap-1 px-3 py-1 text-xs font-semibold text-primary border border-primary/30 rounded-full hover:bg-primary/5 transition-all duration-200 flex-shrink-0"
             >
-              {showAllCats ? "Show Less" : "...See all"}
+              {showAllCats ? tr("Show Less") : tr("...See all")}
               <ChevronDown
                 className={`w-3 h-3 transition-transform duration-300 ${showAllCats ? "rotate-180" : ""}`}
               />
@@ -272,12 +272,12 @@ const Projects = () => {
       {/* ── Projects Grid ─────────────────────────────────────────────────── */}
       <section className="bg-white px-4 md:px-10 py-10">
         <motion.p layout className="text-sm text-muted-foreground mb-6">
-          Showing{" "}
+          {tr("Showing")}{" "}
           <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
-          {filtered.length === 1 ? "project" : "projects"}
+          {filtered.length === 1 ? tr("project") : tr("projects")}
           {activeCat && (
             <>
-              {" "}in{" "}
+              {" "}{tr("in")}{" "}
               <span className="font-semibold text-primary">{activeCat}</span>
             </>
           )}
@@ -313,11 +313,10 @@ const Projects = () => {
             >
               <div className="text-5xl mb-4">🔍</div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
-                No projects found
+                {tr("No projects found")}
               </h3>
               <p className="text-sm text-muted-foreground max-w-xs">
-                Try adjusting your filters or search term to find what you're
-                looking for.
+                {tr("Try adjusting your filters or search term to find what you're looking for.")}
               </p>
               <button
                 onClick={() => {
@@ -327,7 +326,7 @@ const Projects = () => {
                 }}
                 className="mt-6 px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Reset Filters
+                {tr("Reset Filters")}
               </button>
             </motion.div>
           )}

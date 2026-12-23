@@ -9,6 +9,7 @@ import PageSEO from "@/seo/PageSEO";
 import { PAGE_SEO, SITE_URL } from "@/seo/seo.config";
 import Breadcrumbs from "@/seo/Breadcrumbs";
 import { JsonLd, serviceSchema } from "@/seo/JsonLd";
+import { tr } from "@/i18n";
 
 const service = services.find(s => s.slug === "engineering");
 
@@ -25,20 +26,20 @@ const EngineeringDetail = () => {
       />
       <Breadcrumbs
         items={[
-          { label: 'What We Do', path: '/what-we-do' },
-          { label: 'Engineering', path: '/what-we-do/engineering' },
+          { label: tr("What We Do"), path: '/what-we-do' },
+          { label: tr("Engineering"), path: '/what-we-do/engineering' },
         ]}
       />
       <JsonLd
         data={serviceSchema(
-          'Engineering, EPC & Asset Integrity',
+          tr("Engineering, EPC & Asset Integrity"),
           seo.description,
           `${SITE_URL}/what-we-do/engineering`
         )}
       />
 
       <ServiceHero 
-        title={service?.title || "Engineering"}
+        title={service?.title || tr("Engineering")}
         description={service?.shortDesc || ""}
         image={service?.subServices[0]?.image || ""}
       />
@@ -52,10 +53,10 @@ const EngineeringDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">Asset Integrity</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Engineering excellence for the infrastructure of tomorrow.</h2>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-4 block">{tr("Asset Integrity")}</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">{tr("Engineering excellence for the infrastructure of tomorrow.")}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Our engineering team delivers multidisciplinary design, procurement, and asset integrity solutions, ensuring the safety and performance of complex industrial and infrastructure assets.
+                {tr("Our engineering team delivers multidisciplinary design, procurement, and asset integrity solutions, ensuring the safety and performance of complex industrial and infrastructure assets.")}
               </p>
             </motion.div>
           </div>

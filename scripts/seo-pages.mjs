@@ -31,9 +31,15 @@ esbuild.buildSync({
   outfile: bundle,
   logLevel: "error",
 });
-const { buildRouteMetas, homeMeta, absoluteUrl, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } = await import(
-  pathToFileURL(bundle).href + `?t=${Date.now()}`
-);
+// The language is fixed when the module loads (see src/i18n/index.ts), so it is
+// imported once per language.
+const load = (lang, dict) => {
+  globalThis.__TPI_I18N__ = { lang, dict };
+  return import(`${pathToFileURL(bundle).href}?lang=${lang}&t=${Date.now()}`);
+};
+const dictionary = JSON.parse(fs.readFileSync(path.join(root, "src/i18n/fr.json"), "utf8"));
+const site = { en: await load("en"), fr: await load("fr", dictionary) };
+const { absoluteUrl, pathInLang, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } = site.en;
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -50,11 +56,25 @@ if (!fs.existsSync(shellPath)) {
 }
 const shell = fs.readFileSync(shellPath, "utf8");
 
-function render(meta) {
-  const url = `${SITE_URL}${meta.path}`;
+// The French pages also need the French texts; fetch them alongside the app.
+const frenchChunk = fs.readdirSync(path.join(dist, "assets")).find((f) => /^fr-[\w-]+\.js$/.test(f));
+if (!frenchChunk) throw new Error("seo-pages: French text chunk not found in dist/assets");
+const frenchShell = shell
+  .replace('<html lang="en">', '<html lang="fr">')
+  .replace('<meta name="language" content="en-NG" />', '<meta name="language" content="fr" />')
+  .replace("</head>", `  <link rel="modulepreload" crossorigin href="/assets/${frenchChunk}">\n  </head>`);
+if (!frenchShell.includes('<html lang="fr">')) throw new Error("seo-pages: could not set the page language");
+
+function render(meta, lang = "en") {
+  const fr = lang === "fr";
+  const pageUrl = (p, l = lang) => `${SITE_URL}${/\.pdf$/.test(p) ? p : pathInLang(l, p)}`;
+  const url = pageUrl(meta.path);
   const image = absoluteUrl(meta.image) || DEFAULT_OG_IMAGE;
   const head = [
     `<link data-rh="true" rel="canonical" href="${esc(url)}" />`,
+    `<link data-rh="true" rel="alternate" hreflang="en" href="${esc(pageUrl(meta.path, "en"))}" />`,
+    `<link data-rh="true" rel="alternate" hreflang="fr" href="${esc(pageUrl(meta.path, "fr"))}" />`,
+    `<link data-rh="true" rel="alternate" hreflang="x-default" href="${esc(pageUrl(meta.path, "en"))}" />`,
     `<meta data-rh="true" property="og:type" content="website" />`,
     `<meta data-rh="true" property="og:site_name" content="${esc(SITE_NAME)}" />`,
     `<meta data-rh="true" property="og:title" content="${esc(meta.title)}" />`,
@@ -63,7 +83,7 @@ function render(meta) {
     `<meta data-rh="true" property="og:image:width" content="1200" />`,
     `<meta data-rh="true" property="og:image:height" content="630" />`,
     `<meta data-rh="true" property="og:url" content="${esc(url)}" />`,
-    `<meta data-rh="true" property="og:locale" content="en_NG" />`,
+    `<meta data-rh="true" property="og:locale" content="${fr ? "fr_FR" : "en_NG"}" />`,
     `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
     `<meta data-rh="true" name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta data-rh="true" name="twitter:description" content="${esc(meta.description)}" />`,
@@ -71,18 +91,18 @@ function render(meta) {
     ...(meta.jsonLd ?? []).map(jsonLd),
   ].join("\n    ");
 
-  // The homepage keeps the fallback content already in index.html.
+  // The English homepage keeps the fallback content already in index.html.
   const noscript = meta.h1 && `<noscript>
       <div>
         <h1>${esc(meta.h1)}</h1>
         <p>${esc(meta.summary)}</p>
         ${meta.points?.length ? `<ul>${meta.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-        <ul>${(meta.links ?? []).map((l) => `<li><a href="${esc(SITE_URL + l.path)}">${esc(l.label)}</a></li>`).join("")}</ul>
-        <p>Technology Partners International (TPI), Lagos, Nigeria. Email: info@tpinigeria.com. <a href="${SITE_URL}/contact">Contact TPI</a></p>
+        <ul>${(meta.links ?? []).map((l) => `<li><a href="${esc(pageUrl(l.path))}">${esc(l.label)}</a></li>`).join("")}</ul>
+        <p>Technology Partners International (TPI), Lagos, Nigeria. ${fr ? "E-mail :" : "Email:"} info@tpinigeria.com. <a href="${pageUrl("/contact")}">${fr ? "Contacter TPI" : "Contact TPI"}</a></p>
       </div>
     </noscript>`;
 
-  let html = shell;
+  let html = fr ? frenchShell : shell;
   const swap = (re, value, what) => {
     if (!re.test(html)) throw new Error(`seo-pages: could not find ${what} in dist/index.html`);
     html = html.replace(re, value);
@@ -95,7 +115,8 @@ function render(meta) {
   );
   swap(
     /<meta data-rh="true" name="keywords" content="[^"]*" \/>/,
-    `<meta data-rh="true" name="keywords" content="${esc(meta.keywords || "")}" />`,
+    // Keywords are only maintained in English.
+    fr ? "" : `<meta data-rh="true" name="keywords" content="${esc(meta.keywords || "")}" />`,
     "meta keywords",
   );
   if (noscript) swap(/<noscript>[\s\S]*?<\/noscript>/, noscript, "<noscript> fallback");
@@ -103,15 +124,48 @@ function render(meta) {
   return html;
 }
 
-const routes = buildRouteMetas();
-for (const meta of routes) {
-  const dir = path.join(dist, ...meta.path.split("/").filter(Boolean));
-  const html = render(meta);
-  fs.mkdirSync(dir, { recursive: true });
-  // route.html is what Vercel serves at /route with "cleanUrls"; route/index.html
-  // covers hosts that resolve directory indexes instead.
-  fs.writeFileSync(`${dir}.html`, html);
-  fs.writeFileSync(path.join(dir, "index.html"), html);
+let count = 0;
+for (const [lang, { buildRouteMetas, homeMeta }] of Object.entries(site)) {
+  const routes = buildRouteMetas();
+  for (const meta of lang === "fr" ? [homeMeta, ...routes] : routes) {
+    const dir = path.join(dist, ...pathInLang(lang, meta.path).split("/").filter(Boolean));
+    const html = render(meta, lang);
+    fs.mkdirSync(dir, { recursive: true });
+    // route.html is what Vercel serves at /route with "cleanUrls"; route/index.html
+    // covers hosts that resolve directory indexes instead.
+    fs.writeFileSync(`${dir}.html`, html);
+    fs.writeFileSync(path.join(dir, "index.html"), html);
+    count++;
+  }
 }
-fs.writeFileSync(shellPath, render(homeMeta));
-console.log(`seo-pages: wrote static HTML for the homepage and ${routes.length} routes`);
+fs.writeFileSync(shellPath, render(site.en.homeMeta));
+// Fallback for French routes without a file of their own, like app-shell.html.
+// It has no canonical URL, because it stands in for many pages.
+const { title, description } = site.fr.homeMeta;
+fs.writeFileSync(
+  path.join(dist, "fr-shell.html"),
+  frenchShell
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(name="description" content=")[^"]*/, `$1${esc(description)}`),
+);
+
+// public/sitemap.xml lists the English pages; add each one's French version and
+// tell search engines that the two belong together.
+const sitemapPath = path.join(dist, "sitemap.xml");
+let french = 0;
+const sitemap = fs
+  .readFileSync(sitemapPath, "utf8")
+  .replace(/<urlset /, (tag) => `${tag}xmlns:xhtml="http://www.w3.org/1999/xhtml" `)
+  .replace(/[ \t]*<url>[\s\S]*?<\/url>\r?\n?/g, (entry) => {
+    const loc = entry.match(/<loc>([^<]*)<\/loc>/)[1];
+    if (/\.\w+$/.test(loc.slice(SITE_URL.length))) return entry; // brochures are English only
+    const frLoc = `${SITE_URL}${pathInLang("fr", loc.slice(SITE_URL.length) || "/")}`;
+    const links = [["en", loc], ["fr", frLoc], ["x-default", loc]]
+      .map(([l, href]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`)
+      .join("");
+    french++;
+    const withLinks = entry.replace("</loc>", `</loc>${links}`);
+    return withLinks + withLinks.replace(`<loc>${loc}</loc>`, `<loc>${frLoc}</loc>`);
+  });
+fs.writeFileSync(sitemapPath, sitemap);
+console.log(`seo-pages: wrote static HTML for ${count + 1} pages and ${french} French sitemap entries`);

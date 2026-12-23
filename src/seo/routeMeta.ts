@@ -6,7 +6,8 @@
 
 import { services, type Service, type SubService } from "@/data/services";
 import { PAGE_SEO, SITE_URL, localTitle, localDescription } from "./seo.config";
-import { breadcrumbSchema, serviceSchema, webPageSchema } from "./JsonLd";
+import { breadcrumbSchema, localUrl, serviceSchema, webPageSchema } from "./JsonLd";
+import { LANG, tr } from "@/i18n";
 
 export interface PageMeta {
   title: string;
@@ -28,6 +29,7 @@ export interface RouteMeta extends PageMeta {
 }
 
 // Re-exported for scripts/seo-pages.mjs, which bundles this module on its own.
+export { pathInLang } from "@/i18n";
 export { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "./seo.config";
 
 export const absoluteUrl = (p?: string) => (p ? (p.startsWith("http") ? p : `${SITE_URL}${p}`) : undefined);
@@ -55,7 +57,7 @@ export function subServiceMeta(service: Service, sub: SubService): PageMeta {
   return {
     title: localTitle(sub.title),
     description: localDescription(
-      sub.shortDesc || sub.fullDesc || `${sub.title} services by TPI in Nigeria and Africa. ${service.shortDesc}`,
+      sub.shortDesc || sub.fullDesc || `${sub.title}. ${service.shortDesc}`,
     ),
     keywords: `${sub.title}, ${service.title}, Nigeria, environmental services, TPI`,
   };
@@ -75,7 +77,7 @@ export function serviceLineSchema(service: Service, description: string) {
           "@type": "Service",
           name: sub.title,
           description: sub.shortDesc,
-          url: `${url}/${sub.slug}`,
+          url: localUrl(`${url}/${sub.slug}`),
         },
       })),
     },
@@ -83,10 +85,15 @@ export function serviceLineSchema(service: Service, description: string) {
 }
 
 const crumbs = (items: { name: string; path: string }[]) =>
-  breadcrumbSchema([{ name: "Home", path: "/" }, ...items].map((i) => ({ name: i.name, url: `${SITE_URL}${i.path}` })));
+  breadcrumbSchema([{ name: tr("Home"), path: "/" }, ...items].map((i) => ({ name: i.name, url: `${SITE_URL}${i.path}` })));
 
-/** Homepage metadata; its JSON-LD and no-JavaScript content live in index.html. */
-export const homeMeta: PageMeta & { path: string } = {
+/** Homepage metadata; its JSON-LD and English no-JavaScript content live in index.html. */
+export const homeMeta: PageMeta & { path: string } & Partial<Pick<RouteMeta, "h1" | "summary" | "links">> = {
+  ...(LANG === "fr" && {
+    h1: PAGE_SEO.home.title,
+    summary: PAGE_SEO.home.description,
+    links: services.map((s) => ({ label: s.title, path: `/what-we-do/${s.slug}` })),
+  }),
   path: "/",
   title: PAGE_SEO.home.title,
   description: PAGE_SEO.home.description,
@@ -98,14 +105,14 @@ export function buildRouteMetas(): RouteMeta[] {
   const routes: RouteMeta[] = [];
 
   const staticPages: [string, string, string][] = [
-    ["/what-we-do", "whatWeDo", "What We Do"],
-    ["/company", "company", "About TPI"],
-    ["/projects", "projects", "Projects"],
-    ["/insights", "insights", "Insights"],
-    ["/gallery", "gallery", "Gallery"],
-    ["/contact", "contact", "Contact TPI"],
-    ["/privacy-policy", "privacyPolicy", "Privacy Policy"],
-    ["/verify", "verify", "Verify a Certificate"],
+    ["/what-we-do", "whatWeDo", tr("What We Do")],
+    ["/company", "company", tr("About TPI")],
+    ["/projects", "projects", tr("Projects")],
+    ["/insights", "insights", tr("Insights")],
+    ["/gallery", "gallery", tr("Gallery")],
+    ["/contact", "contact", tr("Contact TPI")],
+    ["/privacy-policy", "privacyPolicy", tr("Privacy Policy")],
+    ["/verify", "verify", tr("Verify a Certificate")],
   ];
   for (const [path, key, h1] of staticPages) {
     const seo = PAGE_SEO[key];
@@ -119,7 +126,7 @@ export function buildRouteMetas(): RouteMeta[] {
       links:
         path === "/what-we-do"
           ? services.map((s) => ({ label: s.title, path: `/what-we-do/${s.slug}` }))
-          : [{ label: "What We Do", path: "/what-we-do" }, { label: "Contact TPI", path: "/contact" }],
+          : [{ label: tr("What We Do"), path: "/what-we-do" }, { label: tr("Contact TPI"), path: "/contact" }],
       jsonLd: [
         webPageSchema(seo.title, seo.description, `${SITE_URL}${path}`),
         crumbs([{ name: h1, path }]),
@@ -140,7 +147,7 @@ export function buildRouteMetas(): RouteMeta[] {
       jsonLd: [
         serviceLineSchema(service, line.description),
         crumbs([
-          { name: "What We Do", path: "/what-we-do" },
+          { name: tr("What We Do"), path: "/what-we-do" },
           { name: service.title, path: linePath },
         ]),
       ],
@@ -160,12 +167,12 @@ export function buildRouteMetas(): RouteMeta[] {
           ...service.subServices
             .filter((o) => o.slug !== sub.slug)
             .map((o) => ({ label: o.title, path: `${linePath}/${o.slug}` })),
-          ...(sub.brochure ? [{ label: `${sub.title} brochure (PDF)`, path: sub.brochure }] : []),
+          ...(sub.brochure ? [{ label: LANG === "fr" ? `${sub.title} : brochure (PDF, en anglais)` : `${sub.title} brochure (PDF)`, path: sub.brochure }] : []),
         ],
         jsonLd: [
           serviceSchema(sub.title, meta.description, `${SITE_URL}${path}`),
           crumbs([
-            { name: "What We Do", path: "/what-we-do" },
+            { name: tr("What We Do"), path: "/what-we-do" },
             { name: service.title, path: linePath },
             { name: sub.title, path },
           ]),

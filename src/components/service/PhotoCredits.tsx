@@ -1,4 +1,5 @@
 import { creditsFor } from "@/data/marineServices";
+import { tr } from "@/i18n";
 
 /** One line of licence credits for the stand-in photographs a page shows. */
 const PhotoCredits = ({ images }: { images: (string | undefined)[] }) => {
@@ -8,7 +9,7 @@ const PhotoCredits = ({ images }: { images: (string | undefined)[] }) => {
   return (
     <div className="bg-white px-4 md:px-12 pb-4">
       <p className="text-xs text-muted-foreground leading-relaxed">
-        Photographs:{" "}
+        {tr("Photographs:")}{" "}
         {credits.map((c, i) => (
           <span key={c.key}>
             <a
@@ -22,7 +23,7 @@ const PhotoCredits = ({ images }: { images: (string | undefined)[] }) => {
             ({c.licence}){i < credits.length - 1 ? ", " : "."}
           </span>
         ))}{" "}
-        Via Wikimedia Commons.
+        {tr("Via Wikimedia Commons.")}
       </p>
     </div>
   );

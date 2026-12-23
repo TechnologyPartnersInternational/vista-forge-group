@@ -22,6 +22,27 @@ const spaNotFoundPage = (): Plugin => ({
   },
 });
 
+// main.tsx loads the app with a dynamic import (so the French texts can be in
+// place first). Preload that chunk, so it isn't discovered one round trip late.
+const preloadApp = (): Plugin => ({
+  name: "preload-app",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler(_html, { bundle }) {
+      const app = Object.values(bundle ?? {}).find(
+        (c) => c.type === "chunk" && c.moduleIds.some((id) => id.endsWith("/src/bootstrap.tsx")),
+      );
+      if (app?.type !== "chunk") throw new Error("preload-app: bootstrap chunk not found");
+      return [app.fileName, ...app.imports].map((file) => ({
+        tag: "link",
+        attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}` },
+        injectTo: "head" as const,
+      }));
+    },
+  },
+});
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
@@ -37,7 +58,7 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-  plugins: [react(), spaNotFoundPage()],
+  plugins: [react(), preloadApp(), spaNotFoundPage()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
