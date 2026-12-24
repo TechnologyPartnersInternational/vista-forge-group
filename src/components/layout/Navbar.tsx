@@ -17,8 +17,9 @@ const navItems = [
   { label: tr("Contact"), path: "/contact" },
 ];
 
-// French labels are longer, so the menu needs a wider screen before it spreads out.
-const linkPadding = LANG === "fr" ? "px-2.5 2xl:px-4" : "px-2.5 xl:px-4";
+// French labels are longer, so the links sit closer together on small laptops.
+// That leaves room for the proposal button, which must stay in both languages.
+const linkSpacing = LANG === "fr" ? "px-1.5 xl:px-2.5 2xl:px-4 text-[13px] xl:text-sm" : "px-2.5 xl:px-4 text-sm";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -54,7 +55,7 @@ const Navbar = () => {
             >
               <Link
                 to={item.path}
-                className={`flex items-center gap-1 ${linkPadding} py-2 text-sm font-medium whitespace-nowrap transition-colors rounded-md relative group
+                className={`flex items-center gap-1 ${linkSpacing} py-2 font-medium whitespace-nowrap transition-colors rounded-md relative group
                   ${isActive(item.path) ? "text-primary" : "text-foreground hover:text-primary"}`}
               >
                 {item.label}
@@ -72,7 +73,7 @@ const Navbar = () => {
           <LanguageSwitcher className="p-2 text-sm text-foreground hover:text-primary" />
           <Link
             to="/contact"
-            className={`hidden md:inline-flex ${LANG === "fr" ? "lg:hidden xl:inline-flex" : ""} items-center px-4 xl:px-5 py-2.5 text-sm font-semibold whitespace-nowrap rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity`}
+            className="hidden md:inline-flex items-center px-4 xl:px-5 py-2.5 text-sm font-semibold whitespace-nowrap rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
           >
             {tr("Request a Proposal")}
           </Link>
